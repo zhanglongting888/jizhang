@@ -372,9 +372,13 @@ if(CL){$('lseg').onclick=e=>{const b=e.target.closest('button');if(b)lset(b.data
  let rec='';
  $('lf').onsubmit=async e=>{e.preventDefault();const m=$('lm').value.trim(),p=$('lp').value;if(lmode!=='in'&&p.length<8){$('lms').textContent='密码至少 8 位';return}$('lgo').disabled=true;$('lms').textContent='';try{
    if(lmode==='new'){await api('/auth/v1/user',{password:p},rec,'PUT');rec='';lset('in');$('lms').textContent='换好了，用新密码登录';return}
-   const j=await api(lmode==='in'?'/auth/v1/token?grant_type=password':'/auth/v1/signup',{email:m,password:p});if(!j.access_token){lset('in');$('lms').textContent='确认信发到邮箱了，点一下里面的链接，再回来登录';return}$('lp').value='';shut($('logd'));await enter(j)}catch(x){if(!(x instanceof Bad))console.error(x);$('lms').textContent=say(x)}finally{$('lgo').disabled=false}};
+   const j=await api(lmode==='in'?'/auth/v1/token?grant_type=password':'/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:m,password:p});if(!j.access_token){lset('in');$('lms').textContent='确认信发到邮箱了，点一下里面的链接，再回来登录';return}$('lp').value='';shut($('logd'));await enter(j)}catch(x){if(!(x instanceof Bad))console.error(x);$('lms').textContent=say(x)}finally{$('lgo').disabled=false}};
  $('lfg').onclick=async()=>{const m=$('lm').value.trim();if(!/@/.test(m)){$('lms').textContent='先写上邮箱';$('lm').focus();return}try{await api('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:m});$('lms').textContent='重设密码的邮件发出去了'}catch(x){$('lms').textContent=say(x)}};
- const h=new URLSearchParams(location.hash.slice(1));if(h.get('access_token')){const t=h.get('type');rec=h.get('access_token');history.replaceState(null,'',location.pathname);setTimeout(()=>{logopen();if(t==='recovery')lset('new');else $('lms').textContent='邮箱确认好了，登录吧'},400)}}
+ /* 从邮件里点回来：带着登录信息就直接进；链接点过了就请他直接登录 */
+ const h=new URLSearchParams(location.hash.slice(1));if(h.get('access_token')||h.get('error_code')){const t=h.get('access_token'),r=h.get('refresh_token'),k=h.get('type'),bad=h.get('error_code');history.replaceState(null,'',location.pathname);setTimeout(async()=>{
+  if(k==='recovery'&&t){rec=t;logopen();lset('new');return}
+  if(t&&r)try{await opened;const u=await api('/auth/v1/user',null,t,'GET');await enter({access_token:t,refresh_token:r,expires_in:+h.get('expires_in')||3600,user:u});return}catch(e){console.warn(e.message)}
+  logopen();$('lms').textContent=bad?'这个链接已经用过了，直接用邮箱和密码登录':'邮箱确认好了，登录吧'},500)}}
 /* ---------- 拍小票、选付款截图：认出金额、商户、时间、地点，直接记上 ---------- */
 /* 认出来的一行行字，先按倾斜方向摆正，再拼成一排排 */
 const bands=L=>{if(!L.length)return[];const ts=L.filter(l=>l.w>l.h*3).map(l=>l.t).sort((a,b)=>a-b),t=ts[ts.length>>1]||0,c=Math.cos(t),s=Math.sin(t),B=L.map(l=>({...l,X:l.x*c+l.y*s,Y:-l.x*s+l.y*c})).sort((a,b)=>a.Y-b.Y),R=[];
