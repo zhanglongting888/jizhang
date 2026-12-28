@@ -31,7 +31,7 @@
 <style>
 @font-face{font-family:N;src:url(fonts/n.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:B;src:url(fonts/b.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light dark;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--ease:cubic-bezier(.32,.72,0,1);--fill:color-mix(in srgb,var(--ink) 6%,transparent);--line:color-mix(in srgb,var(--ink) 11%,transparent);--mut:color-mix(in srgb,var(--ink) 58%,transparent);--acc:var(--ink);--onacc:var(--card)}
+:root{color-scheme:light dark;--st0:env(safe-area-inset-top,0px);--sb0:env(safe-area-inset-bottom,0px);--st:var(--st0);--sb:var(--sb0);--ease:cubic-bezier(.32,.72,0,1);--fill:color-mix(in srgb,var(--ink) 6%,transparent);--line:color-mix(in srgb,var(--ink) 11%,transparent);--mut:color-mix(in srgb,var(--ink) 58%,transparent);--acc:var(--ink);--onacc:var(--card)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{background:var(--page,var(--bg,#ce341e));height:100%}html,body{margin:0;overscroll-behavior:none}body{height:100%;background:transparent}
@@ -45,8 +45,9 @@ svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-wi
 .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}.vh select{width:1px;height:1px}
 /* 震动用的隐形开关 */
 .hp{position:absolute;inset:0;border-radius:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.hp input{-webkit-appearance:auto;appearance:auto;position:absolute;width:1px;height:1px;margin:0;visibility:hidden}.nohp .hp{display:none}
+#sbx{position:fixed;left:-99px;top:0;width:var(--sb);height:1px;visibility:hidden}
 #saf{position:fixed;left:-99px;top:0;width:var(--sb);height:var(--st);visibility:hidden;pointer-events:none}
-#app{background:var(--bg);color:var(--ink);position:fixed;inset:0;overflow:hidden}@media (display-mode:standalone){#app{bottom:auto;height:100vh}}
+#app{background:var(--bg);color:var(--ink);position:fixed;left:0;right:0;top:0;height:100%;overflow:hidden}
 .wait :is(#sum,#pv,#setb,#slip,#pi){visibility:hidden!important}.wait #lcd #q::placeholder{opacity:0}
 #stage{position:relative;height:100%;overflow:hidden}
 canvas{position:absolute;left:0;top:0;display:none}[data-skin="1"] #c1{display:block}#rig{display:none}
@@ -105,6 +106,8 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),li
 .ar{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:0 10px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}.ar:first-child{border-top:0;padding-top:0}.ar label{font-size:13px;color:var(--mut);display:grid;gap:5px}.ar input{color:var(--ink);font-variant-numeric:tabular-nums}.ab{text-align:left;display:grid;grid-template-columns:12px minmax(0,1fr);gap:0 12px;align-items:center;min-height:50px;line-height:1.35}.ab::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--h)}.ab b{font-weight:650;font-size:16px;white-space:nowrap}.ab span{grid-column:2;font-size:13px;color:var(--mut)}
 .row{display:grid;gap:10px;align-items:center}.row.four{grid-template-columns:1.3fr 1fr 1.3fr 1fr auto}.row.three{grid-template-columns:1.2fr 1.2fr auto}.row :is(input,select){font-size:16px}
 .fx{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;min-height:62px;border-bottom:1px solid var(--line);margin-bottom:10px;line-height:1.4}.fx .muted{font-size:13px}.fx b{font-weight:600}#cc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}#cc:empty{display:none}#cc button{min-height:40px;padding:0 14px;border-radius:20px;background:var(--fill);font-size:15px}
+#kd{width:min(520px,calc(100vw - 28px))}#ked{margin:16px 0 18px}#kslots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}#kslots>*{height:46px;border-radius:23px;background:var(--fill);font-size:14px;font-weight:600;display:grid;place-items:center;white-space:nowrap;overflow:hidden;padding:0 6px}#kslots [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}#kslots .no{color:var(--mut);background:none;box-shadow:inset 0 0 0 1.5px var(--line)}#kslots .no[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}#kslots span{color:var(--mut);background:none}
+#kall{display:flex;flex-wrap:wrap;gap:8px}.kc{display:flex;align-items:center;height:44px;border-radius:22px;background:var(--fill)}.kc>[data-c]{height:44px;padding:0 16px 0 14px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;border-radius:22px}.kc>[data-c]::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--h);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.kc:has([aria-pressed=true]){background:var(--ink);color:var(--card)}.edit .kc>[data-c]{padding-right:4px}.kx{width:36px;height:44px;display:grid;place-items:center;opacity:.6}.kx svg{width:16px;height:16px;stroke-width:2.4}#kadd{margin-top:22px}
 #ip{padding:14px 0 0;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}#puf{display:grid;gap:10px;justify-items:start;margin-top:12px}#pt{width:100%;font-size:16px;color:inherit;background:var(--fill);border:0;border-radius:14px;padding:12px 16px;resize:vertical;outline:0}
 #lseg{margin-top:20px}#lseg button{flex:1;height:42px}#lseg{border-radius:24px}#lseg button{border-radius:21px}#lms{min-height:24px;font-size:15px;margin:-6px 0}
 /* 正在看照片 */
@@ -161,10 +164,13 @@ root[data-skin="1"]{--page:light-dark(#e8e8ed,#141417);--bg:light-dark(#e8e8ed,#
 #lcd #q{font-family:P,monospace;font-weight:400;font-size:var(--f1);line-height:1;text-align:right;height:auto;color:#fff3ea;caret-color:#fff3ea;letter-spacing:0}#lcd #q::placeholder{opacity:1}#lcd #q.l{font-size:var(--f2)}#lcd #q.x{font-size:var(--f3)}#lcd #qs{display:none}
 #keys button{position:absolute;display:grid;place-items:center;color:var(--kl);font-weight:560;touch-action:manipulation;-webkit-touch-callout:none;border-radius:calc(40*var(--u))}
 #keys button::before{content:"";position:absolute;inset:-4px;background-image:var(--dn);background-size:var(--bs);background-position:var(--bp);opacity:0;border-radius:inherit}#keys button.dn::before{opacity:1}
-#keys span{position:relative;font-size:calc(23*var(--u));line-height:1;white-space:nowrap}#keys .c span{font-size:max(11.5px,calc(13.5*var(--u)));font-weight:600}#keys .s span{font-size:calc(15*var(--u));font-weight:600}#keys .h{color:var(--hl)}#keys .h span{font-size:calc(24*var(--u));font-weight:700}#keys svg{position:relative;width:calc(23*var(--u));height:calc(23*var(--u));stroke-width:1.9}
+#keys span{position:relative;font-size:calc(23*var(--u));line-height:1;white-space:nowrap}#keys .c span{font-size:max(9.5px,calc(13.5*var(--u)));font-weight:600}#keys .s span{font-size:calc(15*var(--u));font-weight:600}#keys .h{color:var(--hl)}#keys .h span{font-size:calc(24*var(--u));font-weight:700}#keys svg{position:relative;width:calc(23*var(--u));height:calc(23*var(--u));stroke-width:1.9}
 #keys .c[aria-pressed=true] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.32em}#keys button:focus-visible{outline-offset:1px}
 /* 屏幕左下角的相机键 */
-#lcd #qf{position:relative}#lcd #q{padding-left:calc(40*var(--u))}#lcd #qc{position:absolute;left:calc(-3*var(--u));bottom:calc(-1*var(--u));width:calc(30*var(--u));height:calc(30*var(--u));color:#fff3ea}#lcd #qc::after{content:"";position:absolute;inset:-6px -8px -10px -16px}#lcd #qc svg{width:100%;height:100%;stroke-width:1.6}#lcd #qc:active{opacity:.5}
+#lcd #qf{position:relative}#lcd #q{padding-left:calc(84*var(--u))}#lcd #qc{position:absolute;left:calc(-3*var(--u));bottom:calc(-1*var(--u));width:calc(30*var(--u));height:calc(30*var(--u));color:#fff3ea}#lcd #qc::after{content:"";position:absolute;inset:-6px -8px -10px -16px}#lcd #qc svg{width:100%;height:100%;stroke-width:1.6}#lcd #qc:active{opacity:.5}
+#lcd #dy{position:absolute;left:calc(34*var(--u));bottom:0;height:calc(28*var(--u));font:400 var(--f4)/calc(28*var(--u)) P,monospace;color:#fff3ea;opacity:.72;white-space:nowrap}#lcd #dy.on{opacity:1}#lcd #dy::after{content:"";position:absolute;inset:-6px -10px -10px -6px}
+#fmenu{position:absolute;z-index:6;left:calc(84*var(--u));top:calc(150*var(--u));width:calc(262*var(--u));background:#1d1b1a;color:#fff3ea;border-radius:calc(16*var(--u));padding:calc(7*var(--u)) 0;font:400 var(--pf)/1.3 P,monospace;box-shadow:0 calc(14*var(--u)) calc(34*var(--u)) rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.09);max-height:calc(396*var(--u));overflow-y:auto;transform-origin:20% 0;animation:drop2 .2s var(--ease)}@keyframes drop2{from{opacity:0;transform:scaleY(.86)}}#fmenu button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 calc(17*var(--u));text-align:left}#fmenu i{flex:none;width:10px;height:10px;background:var(--h)}#fmenu span{flex:1;white-space:nowrap;overflow:hidden}#fmenu b{font-weight:400}#fmenu [aria-checked=true]{background:#fff3ea;color:#1d1b1a}#fmenu button:last-child{opacity:.6;border-top:1px solid rgba(255,255,255,.12);margin-top:4px}#fmenu button:active{background:rgba(255,255,255,.14)}
+#keys .no::after{content:"";position:absolute;width:34%;height:2px;border-radius:1px;background:var(--kl);opacity:.45}
 #slot{position:absolute;left:50%;width:calc(300*var(--u));margin-left:calc(-150*var(--u));top:0;bottom:calc(var(--gap) + 499*var(--u));clip-path:inset(-20px -80px 0 -80px)}
 #pap{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - var(--ptop));display:flex;flex-direction:column;background:linear-gradient(90deg,#f1ede6,#fdfcfa 9%,#fdfcfa 88%,#efeae2);color:#23201e;box-shadow:calc(7*var(--u)) calc(9*var(--u)) calc(16*var(--u)) rgba(0,0,0,.34),1px 1px 2px rgba(0,0,0,.2)}
 #pap::before,.slipin::before,.slipin::after{content:"";position:absolute;left:0;right:0;top:-6px;height:6.5px;background:inherit;-webkit-mask:conic-gradient(from 135deg at 50% 0,#000 90deg,transparent 0) 0 0/12px 6px repeat-x;mask:conic-gradient(from 135deg at 50% 0,#000 90deg,transparent 0) 0 0/12px 6px repeat-x}
@@ -176,15 +182,17 @@ root[data-skin="1"]{--page:light-dark(#e8e8ed,#141417);--bg:light-dark(#e8e8ed,#
 @keyframes feed{from{height:0}}
 #slip{position:absolute;display:none;text-align:left;color:#1b1917;rotate:-6deg;width:250px;filter:drop-shadow(9px 14px 14px rgba(0,0,0,.34));font:400 18px/28px P,monospace;transition:rotate .4s cubic-bezier(.23,1,.32,1),translate .4s cubic-bezier(.23,1,.32,1)}#slip:hover{rotate:-4deg;translate:0 -6px}
 .slipin{display:block;position:relative;background:#fbf9f5;padding:18px 20px 20px}.slipin::after{top:auto;bottom:-5.5px;scale:1 -1}.slipin>span{display:flex;justify-content:space-between;gap:10px;white-space:nowrap}.slipin .t{font-size:24px;line-height:34px}.slipin .d{opacity:.5;margin-top:-4px;font-size:12px;line-height:20px;margin-bottom:6px}.slipin hr{display:block;border:0;border-top:2px dashed rgba(27,25,23,.32);margin:10px 0}
-#tone{position:absolute;right:32px;bottom:26px;display:flex;gap:2px;z-index:4}#tset #tone{position:static;margin:0;gap:12px;--ring:var(--ink)}#tone button{position:relative;width:44px;height:44px;display:grid;place-items:center}#tone button::before{content:"";width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.42) 48%,rgba(0,0,0,.22)),var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 1px 3px rgba(0,0,0,.4)}#tone button[aria-pressed=true]::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid var(--ring,var(--ml))}
-#tset #tone button{width:52px;height:52px}#tset #tone button::before{width:38px;height:38px}#tset #tone button[aria-pressed=true]::after{inset:1px}
+#tone{position:absolute;right:32px;bottom:26px;display:flex;gap:2px;z-index:4}#tone button{position:relative;width:44px;height:44px;display:grid;place-items:center}#tone button::before{content:"";width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.42) 48%,rgba(0,0,0,.22)),var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 1px 3px rgba(0,0,0,.4)}#tone button[aria-pressed=true]::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid var(--ring,var(--ml))}
 [data-skin="2"] #top{color:var(--ml)}
 [data-skin="2"] #desk{position:absolute;z-index:4;left:32px;bottom:24px;color:var(--ml);max-width:calc(50vw - 187*var(--u) - 56px)}
 [data-skin="2"] #note{flex-direction:column}
 @media (min-width:1080px){#slip{display:block;left:calc(50% - 187*var(--u) - 250px - clamp(40px,7vw,130px));top:50%;translate:0 -52%}#slip:hover{translate:0 -54%}}
 /* 手机：机器占满宽，换月份和两个入口在底下一条，提示浮在小票上面 */
 @media (max-width:819px){
- [data-skin="2"] #top{top:auto;bottom:var(--bot,8px);height:46px;padding:0 14px;gap:10px}[data-skin="2"] #mon{margin-left:-6px}[data-skin="2"] #nav{gap:8px}[data-skin="2"] #nav button{height:38px;min-height:38px;padding:0 15px;border-radius:19px;background:rgba(255,255,255,.12);font-size:15px;box-shadow:inset 0 .5px 0 rgba(255,255,255,.22)}[data-skin="2"] #nav button:active{background:rgba(255,255,255,.2)}[data-skin="2"] #pick3{margin:0 -8px 0 0}[data-skin="2"] #pick3 button{width:38px}[data-skin="2"] #pick3 [aria-pressed=true]{display:none}[data-skin="2"] #pick3 button{opacity:.85}
+ [data-skin="2"] #top{display:contents}[data-skin="2"] #top>*{position:absolute;z-index:5}[data-skin="2"] #mon{left:8px;bottom:var(--bot,8px);margin:0;height:46px}[data-skin="2"] #nav{right:14px;bottom:var(--bot,8px);margin:0;height:46px;align-items:center;gap:8px}[data-skin="2"] #nav button{height:38px;min-height:38px;padding:0 17px;border-radius:19px;background:color-mix(in srgb,var(--ml) 14%,transparent);font-size:15px;box-shadow:inset 0 .5px 0 rgba(255,255,255,.22)}[data-skin="2"] #nav button:active{background:color-mix(in srgb,var(--ml) 24%,transparent)}
+ /* 小票左边换界面，右边换机身颜色 */
+ [data-skin="2"]{--side:calc((100% - 300*var(--u))/4)}[data-skin="2"] #pick3{left:var(--side);translate:-50% 0;bottom:calc(var(--gap) + 536*var(--u));margin:0;color:var(--ml)}[data-skin="2"] #pick3 [aria-pressed=true]{display:none}[data-skin="2"] #pick3 button{width:42px;height:42px;opacity:1;border-radius:50%;background:color-mix(in srgb,var(--ml) 14%,transparent)}[data-skin="2"] #pick3 circle{stroke:none}[data-skin="2"] #pick3 circle:nth-child(1){fill:#ffc71f}[data-skin="2"] #pick3 circle:nth-child(2){fill:#fff}[data-skin="2"] #pick3 circle:nth-child(3){fill:#2046e6}
+ #tone{left:auto;right:var(--side);translate:50% 0;bottom:calc(var(--gap) + 530*var(--u));flex-direction:column;gap:0}#tone button{width:44px;height:30px}#tone button::before{width:20px;height:20px}#tone button[aria-pressed=true]::after{inset:auto;width:28px;height:28px}
  [data-skin="2"] #desk{left:50%;top:calc(var(--st) + 4px);bottom:auto;transform:translateX(-50%);max-width:none;width:max-content}[data-skin="2"] #note{font-size:14px;align-items:center}[data-skin="2"] #note p{min-height:40px;gap:0 14px;padding:0 18px;border-radius:20px;background:rgba(0,0,0,.26);max-width:calc(100vw - 24px)}[data-skin="2"] #note .b{min-height:40px;font-weight:600}
 }
 </style>
@@ -195,7 +203,7 @@ root[data-skin="1"]{--page:light-dark(#e8e8ed,#141417);--bg:light-dark(#e8e8ed,#
  <canvas id="c1" aria-hidden="true"></canvas>
  <div id="rig">
   <button id="slip" aria-label="这个月的明细"></button>
-  <div id="mach"><div id="lcd"></div><div id="keys"></div></div>
+  <div id="mach"><div id="lcd"></div><div id="keys"></div><div id="fmenu" role="menu" hidden></div></div>
   <div id="slot"><div id="pap"><div id="pl"><div id="pi"></div></div></div></div>
   <div id="tone" role="group" aria-label="机身颜色"></div>
  </div>
@@ -207,7 +215,7 @@ root[data-skin="1"]{--page:light-dark(#e8e8ed,#141417);--bg:light-dark(#e8e8ed,#
  <section id="sum"><p id="sl"></p><p id="sv"></p><p id="sd"></p><button id="setb" class="b" hidden>填一下账户里有多少钱</button></section>
  <section id="desk" aria-label="记一笔">
   <div id="note"><p id="demo" hidden><span>示例，随便试，不会存</span><button id="mine" class="b">开始记我的</button></p><p id="stat" role="status" hidden></p><p id="due" hidden></p></div>
-  <form id="qf" autocomplete="off"><input id="q" aria-label="记一笔" placeholder="午饭 18" enterkeyhint="done" autocapitalize="off" autocorrect="off" spellcheck="false"><p id="pv" aria-live="polite"></p><button type="button" id="qc" aria-label="拍小票或选付款截图"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.500 6h1.300l1.300-2h5.800l1.300 2h1.300A2.500 2.500 0 0 1 20 8.500v8A2.500 2.500 0 0 1 17.500 19h-11A2.500 2.500 0 0 1 4 16.500z"/><circle cx="12" cy="12.300" r="3.400"/></svg></button><button id="qs" disabled>记</button></form>
+  <form id="qf" autocomplete="off"><input id="q" aria-label="记一笔" placeholder="午饭 18" enterkeyhint="done" autocapitalize="off" autocorrect="off" spellcheck="false"><p id="pv" aria-live="polite"></p><button type="button" id="dy" hidden aria-label="记在哪一天">今天</button><button type="button" id="qc" aria-label="拍小票或选付款截图"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.500 6h1.300l1.300-2h5.800l1.300 2h1.300A2.500 2.500 0 0 1 20 8.500v8A2.500 2.500 0 0 1 17.500 19h-11A2.500 2.500 0 0 1 4 16.500z"/><circle cx="12" cy="12.300" r="3.400"/></svg></button><button id="qs" disabled>记</button></form>
   <div id="pc" role="group" aria-label="类别"></div>
  </section>
 </div>
@@ -219,7 +227,7 @@ root[data-skin="1"]{--page:light-dark(#e8e8ed,#141417);--bg:light-dark(#e8e8ed,#
  <div id="lst"><div class="find"><input id="s" type="search" aria-label="找一笔" placeholder="找一笔"><button id="all" class="chip" aria-pressed="false">搜全部月份</button></div><div id="tags"></div><p id="ft"></p><div id="list"></div><button id="more" class="chip" hidden>再看 100 笔</button></div>
 </div></section>
 <p id="see" role="status" hidden><span></span></p>
-<div id="veil" aria-hidden="true"></div><div id="saf" aria-hidden="true"></div>
+<div id="veil" aria-hidden="true"></div><div id="saf" aria-hidden="true"></div><div id="sbx" aria-hidden="true"></div>
 </div>
 <input id="cam" type="file" accept="image/*" hidden>
 <dialog id="ed" aria-labelledby="eh2"><div class="grab" data-grab><i></i></div><div class="shead"><h2 id="eh2" tabindex="-1" autofocus>改这一笔</h2><button type="button" id="ex" class="rx" aria-label="关上"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><form id="ef">
@@ -236,10 +244,10 @@ root[data-skin="1"]{--page:light-dark(#e8e8ed,#141417);--bg:light-dark(#e8e8ed,#
  <section id="acs" hidden><div id="acv" class="card"></div></section>
  <section><form id="af"><div id="atab"></div><div class="acts"><button type="button" id="aadd" class="chip">加一个账户</button><button class="k">存好</button></div></form></section>
  <section><h3>每月固定</h3><div id="fix"></div><form id="ff" class="row four"><input id="fn" aria-label="名字" placeholder="名字" maxlength="20"><input id="fa" inputmode="decimal" aria-label="金额" placeholder="金额"><select id="fc" aria-label="类别"></select><select id="fd" aria-label="每月几号"></select><button class="chip">加上</button></form></section>
- <section><h3>自己的类别</h3><div id="cc"></div><form id="cf" class="row three"><input id="cn" aria-label="新类别" placeholder="新类别" maxlength="8"><select id="cu" aria-label="从哪个账户出"></select><button class="chip">加上</button></form></section>
- <section id="tset" hidden><h3>机身</h3></section>
+ <section><div class="card list"><button type="button" id="okeys">类别和快捷按键<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></section>
  <section><h3>手感</h3><div class="card"><label class="sw"><span>声音</span><input type="checkbox" switch id="ss"></label><label class="sw"><span>震动</span><input type="checkbox" switch id="sh"></label></div></section>
  <section><h3>账单和备份</h3><div class="card list"><button id="imp">导入微信或支付宝账单<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button id="exp" hidden>导出表格<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button id="inst" hidden></button><button id="pk">复制全部账目<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button id="pu" aria-expanded="false" aria-controls="puf">粘贴另一台的账目<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div><input id="file" type="file" accept=".csv,.xlsx,.xls" hidden><p id="ip" hidden></p><form id="puf" hidden><textarea id="pt" rows="3" aria-label="另一台复制出来的账目" placeholder="把另一台复制的账目粘在这里"></textarea><button class="chip">合进来</button></form></section></dialog>
+<dialog id="kd" aria-labelledby="kh2"><div class="grab" data-grab><i></i></div><div class="shead"><h2 id="kh2" tabindex="-1" autofocus>类别</h2><button type="button" id="kx" class="rx" aria-label="关上"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><button type="button" id="ked" class="chip">改按键</button><div id="kslots" hidden></div><div id="kall"></div><div id="kadd" hidden><form id="cf" class="row three"><input id="cn" aria-label="新类别" placeholder="加一个类别" maxlength="8"><select id="cu" aria-label="从哪个账户出"></select><button class="chip">加上</button></form></div></dialog>
 <dialog id="fdg" aria-labelledby="fh2"><div class="grab" data-grab><i></i></div><div class="shead"><h2 id="fh2" tabindex="-1" autofocus>账户</h2><button type="button" id="fcx" class="rx" aria-label="关上"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><form id="fff"><label class="f w"><span>账户名字</span><input id="fn1" maxlength="12" required></label><label class="f w"><span>钱放在哪</span><input id="fw" maxlength="20" placeholder="比如 某某银行卡"></label><label class="f w"><span>每月几号进账</span><select id="fd1"></select></label><div class="w acts"><button type="button" id="foff" class="del">不用这个账户</button><button class="k">存好</button></div></form></dialog>
 <dialog id="logd" aria-labelledby="lh2"><div class="grab" data-grab><i></i></div><div class="shead"><h2 id="lh2" tabindex="-1" autofocus>我的账本</h2><button type="button" id="lx" class="rx" aria-label="关上"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="seg" id="lseg"><button type="button" data-m="in">登录</button><button type="button" data-m="up">注册</button></div><form id="lf"><label class="f w" id="lmr"><span>邮箱</span><input id="lm" type="email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="email" required></label><label class="f w"><span>密码</span><input id="lp" type="password" autocomplete="current-password" minlength="6" required></label><p id="lms" class="w" role="alert"></p><div class="w acts"><button type="button" id="lfg" class="b">忘记密码</button><button class="k" id="lgo">登录</button></div></form></dialog>
 <dialog id="big" aria-label="小票大图"><img alt="小票大图"></dialog>
@@ -267,35 +275,26 @@ const feels=()=>{document.documentElement.classList.toggle('nohp',!feel.h)};feel
 /* 浏览器和系统栏跟着换颜色 */
 const bar=c=>{document.documentElement.style.setProperty('--page',c);document.querySelector('meta[name=theme-color]')?.setAttribute('content',c)};
 /* ---------- 账户和类别 ---------- */
-/* 账户：n 名字，s 短名，c 颜色，w 钱放在哪，m 每月进多少，d 几号进，o 期初，from 从哪个月起提醒进账 */
-const F0={live:{n:'生活费',s:'生活费',c:'#f2431c'},joy:{n:'质感储备金',s:'质感',c:'#f6b2c8'},big:{n:'换机旅行基金',s:'换机旅行',c:'#2046e6'},sub:{n:'会员金',s:'会员',c:'#ffc71f'},good:{n:'善事金',s:'善事',c:'#0d7b50'}};
+/* 这里是给所有人的通用一套。登录以后，自己账号里存着的那一套（账户、类别、按键、机身）会把它换掉 */
+/* 账户：n 名字，s 短名，c 颜色，w 钱放在哪，m 每月进多少，d 几号进，o 期初，from 从哪个月起提醒进账，a 全名的别的写法，q 短写法，k 没写类别时算哪类 */
+const F0={live:{n:'生活费',s:'生活费',c:'#f2431c',a:'生活费|shenghuofei'},fun:{n:'零花钱',s:'零花',c:'#ffc71f',a:'零花钱|linghuaqian',q:'零花|linghua'},trip:{n:'旅行',s:'旅行',c:'#2046e6',a:'旅行基金|lvxingjijin',k:'旅行'},save:{n:'存款',s:'存款',c:'#0d7b50',a:'存款|存钱|cunkuan|cunqian'}};
 const MORE=['#0b8390','#c3d83a','#7b4b2c','#5d6b2f','#c4b4f4','#e2708f'];
-/* 每个类别默认从哪个账户出；同一个账户的颜色是一家 */
-const CAT={'吃饭':['live','#f2431c'],'交通':['live','#ff9c69'],'日用':['live','#951438'],'学习':['live','#ffcfb8'],'咖啡甜点':['joy','#f6b2c8'],'衣服香水':['joy','#6a2a8c'],'演出电影':['joy','#b79af2'],'人情':['joy','#d9468f'],'车票酒店':['big','#2046e6'],'旅行吃喝':['big','#a6cdf2'],'数码':['big','#17171b'],'会员':['sub','#ffc71f'],'善事':['good','#0d7b50'],'其他':['joy','#a5a4ad']};
-const OUT=Object.keys(CAT),IN=['进账','红包','约拍','退款','其他进账'];
-const DICT={
-'吃饭':'zaofan早饭 zaocan早餐 wufan午饭 wucan午餐 zhongfan中饭 wanfan晚饭 wancan晚餐 yexiao夜宵 xiaoye宵夜 waimai外卖 shitang食堂 chifan吃饭 huoguo火锅 shaokao烧烤 jucan聚餐 maidanglao麦当劳 kendeji肯德基 -餐厅 -美团 -饿了么 -饭店 -小吃 -拉面 -便当 -沙县 -兰州 -面馆 -米粉 -螺蛳粉 -麻辣烫 -冒菜 -快餐 -汉堡 -华莱士 -塔斯汀 -必胜客 -海底捞 -萨莉亚 -寿司 -烤肉 -烤鱼 -小海鲜 -沙茶面 -酒楼 -大排档 -餐饮 -黄焖鸡 -煎饼 -包子 -饺子 -炸鸡',
-'咖啡甜点':'shouchong手冲 kafei咖啡 naicha奶茶 xiawucha下午茶 tiandian甜点 tianpin甜品 dangao蛋糕 mianbao面包 bingqilin冰淇淋 lingshi零食 shuiguo水果 yinliao饮料 tandian探店 ruixing瑞幸 -蜜雪冰城 -星巴克 -喜茶 -库迪 -古茗 -茶百道 -霸王茶姬 -沪上阿姨 -奈雪 -一点点 -益禾堂 -拿铁 -美式 -咖啡 -coffee -烘焙 -茶',
-'交通':'dache打车 didi滴滴 ditie地铁 gongjiao公交 danche单车 lundu轮渡 -出行 -哈啰 -高德 -曹操 -公交 -地铁 -停车 -加油 -中石化 -中石油',
-'日用':'chaoshi超市 riyongpin日用品 xiyi洗衣 huafei话费 dianfei电费 shuifei水费 wangfei网费 zhusufei住宿费 kuaidi快递 lifa理发 yaodian药店 -便利店 -中国移动 -中国联通 -中国电信 -永辉 -沃尔玛 -大润发 -盒马 -朴朴 -罗森 -全家 -美宜佳 -见福 -7-ELEVEN -名创优品 -屈臣氏 -药房 -大药房 -生鲜 -百货',
-'学习':'jiaocai教材 huacai画材 dayin打印 wenju文具 maishu买书 baomingfei报名费 kaoshi考试 xuefei学费 -快印 -图文 -书店 -复印 -美术用品',
-'衣服香水':'xiangshui香水 yifu衣服 xiezi鞋子 kuzi裤子 waitao外套 maozi帽子 xiangxun香薰 hufu护肤 shoushi首饰 -优衣库 -香氛',
-'演出电影':'yanchanghui演唱会 yinyuejie音乐节 livehouse:livehouse dianying电影 zhanlan展览 mishi密室 jubensha剧本杀 -大麦 -猫眼 -影城 -KTV',
-'人情':'liwu礼物 fahongbao发红包 qingke请客',
-'车票酒店':'jipiao机票 gaotie高铁 dongche动车 huochepiao火车票 chepiao车票 jiudian酒店 zhusu住宿 minsu民宿 menpiao门票 -铁路 -12306 -航空 -携程 -飞猪 -去哪儿',
-'旅行吃喝':'tesecai特色菜 tesecan特色餐 techan特产 banshouli伴手礼',
-'数码':'huanji换机 shouji手机 diannao电脑 erji耳机 pingban平板 ipad:iPad xiangji相机 jingtou镜头 cunchuka存储卡 neicunka内存卡 chongdianbao充电宝 chongdianqi充电器 shujuxian数据线 jianpan键盘 shubiao鼠标 yingpan硬盘 sanjiaojia三脚架 lvjing滤镜 dianchi电池 -手表 -哈苏',
-'会员':'claude:Claude chatgpt:ChatGPT gemini:Gemini devin:Devin deepseek:DeepSeek jimeng即梦 doubao豆包 qqyinyue:QQ音乐 wangyiyun网易云 wps:WPS aiqiyi爱奇艺 tengxunshipin腾讯视频 youku优酷 huiyuan会员 dingyue订阅 -B站 -哔哩 -芒果TV -网盘 -iCloud',
-'善事':'juankuan捐款 juanzeng捐赠 gongyi公益 cishan慈善 shanshi善事 -水滴筹 -捐',
-'约拍':'yuepai约拍','红包':'shouhongbao收红包 hongbao红包 yasuiqian压岁钱','退款':'tuikuan退款 tuihuo退货','其他进账':'jiangxuejin奖学金 gongzi工资 jianzhi兼职 gaofei稿费'};
-/* 直接写账户：写全名是往里存，写短名是从里面花 */
-const FULL={live:'生活费|shenghuofei',joy:'质感储备金|质感金|zhiganchubeijin|zhiganjin',big:'换机旅行基金|旅行基金|换机基金|huanjilvxingjijin|lvxingjijin|huanjijijin',sub:'会员金|huiyuanjin',good:'善事金|shanshijin'},SHORT={joy:'质感|zhigan',big:'旅行|旅游|lvxing|lvyou'};
-const custom=()=>Object.values(set().cats||{}).filter(Boolean).map(v=>typeof v==='string'?{n:v,f:'joy'}:v);
-const funds=()=>{const F=set().funds||{},l=[];for(const k in F0)if(!F[k]?.off)l.push({id:k,...F0[k],...F[k],s:F[k]?.n&&F[k].n!==F0[k].n?F[k].n:F0[k].s});let i=0;for(const k in F)if(!F0[k]&&F[k]&&!F[k].off)l.push({id:k,s:F[k].n,c:MORE[i++%MORE.length],...F[k]});return l};
-const catFund=c=>CAT[c]?.[0]||custom().find(x=>x.n===c)?.f||'live';
-const fundOf=x=>x.f||catFund(x.c);
-const W=[];for(const c in DICT)for(const w of DICT[c].split(' ')){const m=w[0]==='-'?[0,'',w.slice(1)]:/^([a-z]+):?(.+)$/.exec(w);W.push({c,p:m[1],z:m[2]})}
-W.sort((a,b)=>Math.max(b.p.length,b.z.length*2)-Math.max(a.p.length,a.z.length*2));
+/* 类别：默认从哪个账户出，颜色，认得的词 */
+const CAT0={"餐饮":{"f":"live","c":"#f2431c","w":"zaofan早饭 zaocan早餐 wufan午饭 wucan午餐 zhongfan中饭 wanfan晚饭 wancan晚餐 yexiao夜宵 xiaoye宵夜 waimai外卖 shitang食堂 chifan吃饭 huoguo火锅 shaokao烧烤 jucan聚餐 maidanglao麦当劳 kendeji肯德基 -餐厅 -美团 -饿了么 -饭店 -小吃 -拉面 -便当 -沙县 -兰州 -面馆 -米粉 -螺蛳粉 -麻辣烫 -冒菜 -快餐 -汉堡 -华莱士 -塔斯汀 -必胜客 -海底捞 -萨莉亚 -寿司 -烤肉 -烤鱼 -小海鲜 -沙茶面 -酒楼 -大排档 -餐饮 -黄焖鸡 -煎饼 -包子 -饺子 -炸鸡 canyin餐饮"},"交通":{"f":"live","c":"#ff9c69","w":"dache打车 didi滴滴 ditie地铁 gongjiao公交 danche单车 lundu轮渡 -出行 -哈啰 -高德 -曹操 -公交 -地铁 -停车 -加油 -中石化 -中石油"},"日用":{"f":"live","c":"#951438","w":"chaoshi超市 riyongpin日用品 xiyi洗衣 huafei话费 dianfei电费 shuifei水费 wangfei网费 zhusufei住宿费 kuaidi快递 lifa理发 yaodian药店 -便利店 -中国移动 -中国联通 -中国电信 -永辉 -沃尔玛 -大润发 -盒马 -朴朴 -罗森 -全家 -美宜佳 -见福 -7-ELEVEN -名创优品 -屈臣氏 -药房 -大药房 -生鲜 -百货"},"住房":{"f":"live","c":"#7b4b2c","w":"fangzu房租 wuye物业 weixiu维修 -燃气"},"医疗":{"f":"live","c":"#0b8390","w":"yiyuan医院 kanbing看病 maiyao买药 guahao挂号 -体检"},"学习":{"f":"live","c":"#ffcfb8","w":"jiaocai教材 huacai画材 dayin打印 wenju文具 maishu买书 baomingfei报名费 kaoshi考试 xuefei学费 -快印 -图文 -书店 -复印 -美术用品"},"零食饮料":{"f":"fun","c":"#f6b2c8","w":"shouchong手冲 kafei咖啡 naicha奶茶 xiawucha下午茶 tiandian甜点 tianpin甜品 dangao蛋糕 mianbao面包 bingqilin冰淇淋 lingshi零食 shuiguo水果 yinliao饮料 tandian探店 ruixing瑞幸 -蜜雪冰城 -星巴克 -喜茶 -库迪 -古茗 -茶百道 -霸王茶姬 -沪上阿姨 -奈雪 -一点点 -益禾堂 -拿铁 -美式 -咖啡 -coffee -烘焙 -茶"},"购物":{"f":"fun","c":"#6a2a8c","w":"xiangshui香水 yifu衣服 xiezi鞋子 kuzi裤子 waitao外套 maozi帽子 xiangxun香薰 hufu护肤 shoushi首饰 -优衣库 gouwu购物 taobao淘宝 jingdong京东 -拼多多"},"娱乐":{"f":"fun","c":"#b79af2","w":"yanchanghui演唱会 yinyuejie音乐节 livehouse:livehouse dianying电影 zhanlan展览 mishi密室 jubensha剧本杀 -大麦 -猫眼 -影城 -KTV youxi游戏"},"人情":{"f":"fun","c":"#d9468f","w":"liwu礼物 fahongbao发红包 qingke请客 juankuan捐款"},"会员":{"f":"fun","c":"#ffc71f","w":"claude:Claude chatgpt:ChatGPT gemini:Gemini doubao豆包 qqyinyue:QQ音乐 wangyiyun网易云 wps:WPS aiqiyi爱奇艺 tengxunshipin腾讯视频 youku优酷 huiyuan会员 dingyue订阅 -B站 -哔哩 -芒果TV -网盘 -iCloud"},"数码":{"f":"fun","c":"#17171b","w":"huanji换机 shouji手机 diannao电脑 erji耳机 pingban平板 ipad:iPad xiangji相机 jingtou镜头 cunchuka存储卡 neicunka内存卡 chongdianbao充电宝 chongdianqi充电器 shujuxian数据线 jianpan键盘 shubiao鼠标 yingpan硬盘 sanjiaojia三脚架 lvjing滤镜 dianchi电池 -手表"},"旅行":{"f":"trip","c":"#2046e6","w":"jipiao机票 gaotie高铁 dongche动车 huochepiao火车票 chepiao车票 jiudian酒店 zhusu住宿 minsu民宿 menpiao门票 -铁路 -12306 -航空 -携程 -飞猪 -去哪儿 tesecai特色菜 tesecan特色餐 techan特产 banshouli伴手礼 lvxing旅行 lvyou旅游"},"其他":{"f":"fun","c":"#a5a4ad","w":""}};
+const IN0='进账|红包|工资|退款|其他进账',INW0={'工资':'gongzi工资 jianzhi兼职 gaofei稿费','红包':'shouhongbao收红包 hongbao红包 yasuiqian压岁钱','退款':'tuikuan退款 tuihuo退货','其他进账':'jiangxuejin奖学金'},KEY0='餐饮|零食饮料|交通|日用|购物|娱乐|学习';
+let CAT=CAT0,IN=IN0.split('|'),W=[],was_={};
+const byI=o=>Object.entries(o||{}).filter(([,v])=>v&&typeof v==='object').sort((a,b)=>(a[1].i||99)-(b[1].i||99));
+/* 账号里的那一套变了，就重新认一遍词 */
+const refresh=()=>{const s=set();fids=new Set(funds().map(f=>f.id));if(was_.c===s.cat&&was_.n===s.inn&&was_.w===s.inw&&W.length)return;was_={c:s.cat,n:s.inn,w:s.inw};CAT=s.cat?Object.fromEntries(byI(s.cat)):CAT0;IN=(s.inn||IN0).split('|');W=[];
+ const add=(c,t)=>{for(const w of(t||'').split(' ').filter(Boolean)){const m=w[0]==='-'?[0,'',w.slice(1)]:/^([a-z]+):?(.+)$/.exec(w);if(m)W.push({c,p:m[1],z:m[2]})}};for(const c in CAT)add(c,CAT[c].w);const I=s.inw||INW0;for(const c in I)add(c,I[c]);
+ W.sort((a,b)=>Math.max(b.p.length,b.z.length*2)-Math.max(a.p.length,a.z.length*2))};
+const custom=()=>Object.values(set().cats||{}).filter(Boolean).map(v=>typeof v==='string'?{n:v,f:funds()[0]?.id}:v);
+const funds=()=>{const F=set().funds||{};if(set().own)return byI(F).filter(([,f])=>f.n&&!f.off).map(([id,f],i)=>({id,s:f.n,c:MORE[i%MORE.length],...f}));const l=[];for(const k in F0)if(!F[k]?.off)l.push({id:k,...F0[k],...F[k],s:F[k]?.n&&F[k].n!==F0[k].n?F[k].n:F0[k].s});let i=0;for(const k in F)if(!F0[k]&&F[k]&&!F[k].off)l.push({id:k,n:'账户',s:F[k].n||'账户',c:MORE[i++%MORE.length],...F[k]});return l};
+const catFund=c=>{const f=CAT[c]?.f||custom().find(x=>x.n===c)?.f,F=funds();return F.some(x=>x.id===f)?f:F[0]?.id||'live'};
+let fids=new Set();const fundOf=x=>x.f&&fids.has(x.f)?x.f:catFund(x.c),firstF=()=>funds()[0]?.id||'live';
+/* 某个账户里没写类别、或者类别在这个账户里有别的叫法 */
+const fitCat=(c,f)=>{const F=funds().find(x=>x.id===f);if(!F)return c||'其他';if((!c||c==='其他')&&F.k)return F.k;return F.map?.[c]||c||'其他'};
+const nearCat=(...n)=>n.find(c=>CAT[c])||'其他';
 const guess=t=>{const l=t.toLowerCase();return W.find(w=>l.includes(w.z.toLowerCase())||w.p&&new RegExp('(^|[^a-z])'+w.p+'(?![a-z])').test(l))};
 /* 北京时间的今天 */
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());
@@ -304,7 +303,7 @@ const dim=m=>new Date(Date.UTC(+m.slice(0,4),+m.slice(5,7),0)).getUTCDate(),good
 const addM=(m,n)=>{const i=+m.slice(0,4)*12+ +m.slice(5,7)-1+n;return `${i/12|0}-${String(i%12+1).padStart(2,0)}`};
 const yuan=(c,s)=>{const a=Math.abs(c),t=(a/100).toLocaleString('zh-CN',{minimumFractionDigits:a%100?2:0,maximumFractionDigits:2});return (c<0?'−':s?'+':'')+'¥'+t};
 const cents=s=>{const n=parseFloat(String(s).replace(/[¥￥,，\s]/g,''));return isFinite(n)?Math.round(n*100):0};
-function parse(raw){let t=' '+raw.trim()+' ',d=today(),tag='',k='',m;const p2=n=>String(n).padStart(2,0);
+function parse(raw){refresh();let t=' '+raw.trim()+' ',d=today(),tag='',k='',m;const p2=n=>String(n).padStart(2,0);
  if(m=/[#＃]\s*([^\s#＃]+)/.exec(t)){tag=m[1].slice(0,12);t=t.replace(m[0],' ')}
  const back=[['大前天|daqiantian',3],['前天|qiantian',2],['昨天|zuotian|昨晚|zuowan',1],['今天|jintian|今晚|jinwan',0]];
  for(const [r,n] of back)if(m=new RegExp(r,'i').exec(t)){d=shift(d,-n);t=t.replace(m[0],' ');break}
@@ -312,14 +311,14 @@ function parse(raw){let t=' '+raw.trim()+' ',d=today(),tag='',k='',m;const p2=n=
  const nums=[...t.matchAll(/([+＋\-−])?\s*[¥￥]?\s*(\d[\d,]*(?:\.\d{1,2})?)\s*(元|块钱|块|yuan|kuai)?/gi)],n=nums.findLast(x=>x[1]||x[3])||nums.at(-1);let a=0;
  if(n){a=cents(n[2]);if(/[+＋]/.test(n[1]||''))k='in';if(/[-−]/.test(n[1]||''))k='out';t=t.slice(0,n.index)+' '+t.slice(n.index+n[0].length)}
  let f='',whole=0;const rx=w=>new RegExp(w.split('|').filter(Boolean).map(x=>/^[a-z]+$/.test(x)?`(?<![a-z])${x}(?![a-z])`:x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'i');
- for(const x of funds()){const r=rx([x.n,FULL[x.id]].filter(Boolean).join('|'));if(r.test(t)){f=x.id;whole=1;t=t.replace(r,' ');break}}
- if(!f)for(const x of funds()){const w=SHORT[x.id]||(x.s!==x.n||F0[x.id]?'':x.s);if(w&&rx(w).test(t)){f=x.id;const r=t.replace(rx(w),' ');if(r.trim())t=r;break}}
+ for(const x of funds()){const r=rx([x.n,x.a].filter(Boolean).join('|'));if(r.test(t)){f=x.id;whole=1;t=t.replace(r,' ');break}}
+ if(!f)for(const x of funds()){const w=x.q||'';if(w&&rx(w).test(t)){f=x.id;const r=t.replace(rx(w),' ');if(r.trim())t=r;break}}
  const ret=/退款|退货|(?<![a-z])(tuikuan|tuihuo)(?![a-z])/i;let g=ret.test(t)?null:guess(t),c=g?.c;if(!g&&ret.test(t)){c='退款';k=k||'in';const q=guess(t.replace(ret,' '));if(q&&!f&&!IN.includes(q.c))f=catFund(q.c);if(q?.p)t=t.replace(new RegExp('(^|[^a-z])'+q.p+'(?![a-z])','i'),(x,y)=>y+q.z)}const own=custom().find(x=>t.includes(x.n));if(own&&(!g||own.n.length>=g.z.length)){c=own.n;g=null}
  if(g?.p)t=t.replace(new RegExp('(^|[^a-z])'+g.p+'(?![a-z])','i'),(x,y)=>y+g.z);
  if(/(^|\s)(收到?|shou(dao)?)(\s|$)/i.test(t)&&!k)k='in';
  if(!k)k=whole&&!c||IN.includes(c)?'in':'out';
- if(k==='in'){if(!IN.includes(c)){const was=c;c=whole?'进账':c==='人情'?'红包':'其他进账';if(!f&&was)f=catFund(was)}f=f||funds()[0]?.id||'live'}
- else{if(!c||IN.includes(c))c=c==='红包'?'人情':f==='sub'?'会员':f==='good'?'善事':'其他';if(f==='big'&&/^(吃饭|咖啡甜点)$/.test(c))c='旅行吃喝';f=f||catFund(c)}
+ if(k==='in'){if(!IN.includes(c)){const was=c;c=whole?'进账':c==='人情'?'红包':'其他进账';if(!f&&was)f=catFund(was)}f=f||firstF()}
+ else{if(!c||IN.includes(c))c=c==='红包'?'人情':'';if(f)c=fitCat(c,f);c=c||'其他';f=f||catFund(c)}
  return{a,k,c,f,n:t.replace(/\s+/g,' ').replace(/^[\s.。,，、]+|[\s.。,，、]+$/g,'').slice(0,60),d,t:tag}}
 /* ---------- 数据 ---------- */
 let docs={},ready=0,db=null,col=null,local=0,month=today().slice(0,7),pick=null,pickF='',fFund='',fCat='',fDay='',fTag='',allM=0,shown=60,editing=null,pend=null,timer;
@@ -339,8 +338,10 @@ const fail=e=>{console.error(e);toast(e?.code==='quota_exceeded'?'账本存满�
 const put=async(list)=>{const by={};for(const o of list)(by['m-'+o.d.slice(0,7)]??={})[o.id]=body(o);for(const k in by)await save(k,{items:by[k]})};
 /* 删掉的留个记号，别的设备才知道它没了 */
 const drop=o=>save('m-'+o.d.slice(0,7),{items:{[o.id]:{x:1,u:Date.now()}}});
-const toast=(t,b,f)=>{const x=$('toast');x.hidden=false;x.children[0].textContent=t;x.children[1].hidden=!b;x.children[1].textContent=b||'';x.children[1].onclick=()=>{x.hidden=true;f?.()};clearTimeout(timer);timer=setTimeout(()=>x.hidden=true,7000)};
-const outs=()=>[...OUT.slice(0,-1),...custom().map(x=>x.n),'其他'];
+/* 弹窗开着时，提示要放进弹窗里才点得到 */
+const toast=(t,b,f)=>{const x=$('toast'),top=[...document.querySelectorAll('dialog[open]:not(.bye)')].at(-1)||document.body;if(x.parentNode!==top)top.append(x);x.hidden=false;x.children[0].textContent=t;x.children[1].hidden=!b;x.children[1].textContent=b||'';x.children[1].onclick=()=>{x.hidden=true;f?.()};clearTimeout(timer);timer=setTimeout(()=>x.hidden=true,7000)};
+const outs=()=>{const h=set().hide||{},l=[...Object.keys(CAT),...custom().map(x=>x.n)].filter((c,i,a)=>c!=='其他'&&!h[c]&&a.indexOf(c)===i);return[...l,'其他']};
+const keysOf=()=>(set().keys??(set().own?'':KEY0)).split('|').slice(0,7).map(c=>outs().includes(c)?c:'');
 /* ---------- 登录和同步：平时都记在本机，连上网再和云端对一遍 ---------- */
 const CL=window.__cloud||null,KA='suishou-acc';let acc=(()=>{try{return CL&&JSON.parse(localStorage.getItem(KA)||'null')}catch{return null}})(),syn={t:0,run:null,again:0,err:''},synT;
 const ksy=()=>'suishou-sync:'+acc.id,sget=()=>{try{return JSON.parse(localStorage.getItem(ksy()))||{}}catch{return{}}},keepAcc=a=>{acc=a;try{a?localStorage.setItem(KA,JSON.stringify(a)):localStorage.removeItem(KA)}catch{}};
@@ -351,8 +352,8 @@ const took=j=>({id:j.user.id,mail:j.user.email,at:j.access_token,rt:j.refresh_to
 const token=async()=>{if(acc.exp-Date.now()>60000)return acc.at;try{const j=await api('/auth/v1/token?grant_type=refresh_token',{refresh_token:acc.rt});keepAcc(took(j));return acc.at}catch(e){if(e.s>=400&&e.s<500&&e.s!==429)throw new Bad(401,'gone');throw e}};
 const diff=s=>{const L=[];for(const k in docs){if(k==='settings'){if((docs[k].u||0)>s)L.push({i:k,v:docs[k],u:docs[k].u})}else if(/^m-/.test(k))for(const[i,v]of Object.entries(docs[k].items||{}))if(v&&(v.u||v.s||0)>s)L.push({i:k.slice(2)+'|'+i,v,u:v.u||v.s||1})}return L};
 async function sync(){if(!acc||!ready||demo)return;if(syn.run){syn.again=1;return syn.run}const who=acc.id;
- return syn.run=(async()=>{try{const s=sget();let since=s.cur||0;const mark=Date.now(),L=diff(s.up||0);do{const t=await token(),j=await api('/rest/v1/rpc/sync',{p_rows:L.splice(0,400),p_since:since},t);if(acc?.id!==who)return;
-    const d={};for(const r of j.rows){if(r.i==='settings'){d.settings=r.v;continue}const[m,i]=r.i.split('|');((d['m-'+m]??={items:{}}).items)[i]=r.v}syn.pull=1;try{await mix(d)}finally{syn.pull=0}since=j.cur}while(L.length);
+ return syn.run=(async()=>{try{const s=sget();let since=s.cur||0,late=0;const mark=Date.now(),L=diff(s.up||0).filter(r=>r.i!=='settings');do{const t=await token(),j=await api('/rest/v1/rpc/sync',{p_rows:L.splice(0,400),p_since:since},t);if(acc?.id!==who)return;
+    const d={};for(const r of j.rows){if(r.i==='settings'){d.settings=r.v;continue}const[m,i]=r.i.split('|');((d['m-'+m]??={items:{}}).items)[i]=r.v}syn.pull=1;try{await mix(d)}finally{syn.pull=0}since=j.cur;/* 设置等拿到云端那份、合好了再传 */if(!L.length&&!late){late=1;const x=diff(s.up||0).find(r=>r.i==='settings');if(x&&x.u!==d.settings?.u)L.push(x)}}while(L.length);
    localStorage.setItem(ksy(),JSON.stringify({cur:since,up:mark-1}));syn.t=Date.now();syn.err=''}
   catch(e){syn.err=e.s===401?'gone':e.s===0?'off':'bad';if(e.s!==0)console.warn('sync',e.s,e.message)}finally{syn.run=null;acv();if(syn.again){syn.again=0;soon()}}})()}
 const soon=()=>{if(!acc||syn.pull)return;clearTimeout(synT);synT=setTimeout(sync,1200)};
@@ -364,7 +365,7 @@ function acv(){const b=$('acv');if(!CL)return;$('acs').hidden=false;if(!acc){b.i
  const n=Date.now()-syn.t,st=syn.err==='gone'?'登录过期了，请重新登录':syn.err==='off'||!navigator.onLine?'没有网络，连上会自动同步':syn.err?'这次没同步上，会再试':syn.t?(n<90000?'刚刚同步过':`${Math.round(n/60000)} 分钟前同步过`):'正在同步';
  b.innerHTML=`<div class="bigrow"><span><b>${esc(acc.mail)}</b><small>${st}</small></span><button type="button" class="chip" id="synb">${syn.err==='gone'?'重新登录':'同步'}</button></div><button type="button" class="b" id="outb">退出登录</button>`;
  $('synb').onclick=()=>{if(syn.err==='gone')logopen(acc.mail);else sync().then(()=>toast(syn.err?'没连上网，稍后会自动再试':'同步好了'))};
- $('outb').onclick=async()=>{await sync();if(syn.err&&diff(sget().up||0).length&&$('outb').dataset.ok!=='1'){$('outb').dataset.ok='1';$('outb').textContent='还有账没同步，仍然退出（账留在这台设备里）';return}const t=acc.at;keepAcc(null);api('/auth/v1/logout?scope=local',{},t).catch(()=>{});docs={};syn.t=0;arrive(local_());acv();toast('退出了')}}
+ $('outb').onclick=async()=>{await sync();if(syn.err&&diff(sget().up||0).length&&$('outb').dataset.ok!=='1'){$('outb').dataset.ok='1';$('outb').textContent='还有账没同步，仍然退出（账留在这台设备里）';return}const t=acc.at;keepAcc(null);api('/auth/v1/logout?scope=local',{},t).catch(()=>{});docs={};syn.t=0;fFund=fCat='';arrive(local_());acv();toast('退出了')}}
 let lmode='in';const lset=m=>{lmode=m;for(const b of $('lseg').children)b.setAttribute('aria-pressed',b.dataset.m===m);$('lseg').hidden=m==='new';$('lmr').hidden=m==='new';$('lgo').textContent={in:'登录',up:'注册',new:'换成这个密码'}[m];$('lp').autocomplete=m==='in'?'current-password':'new-password';$('lfg').hidden=m!=='in';$('lms').textContent=''};
 const logopen=m=>{lset('in');$('lm').value=m||'';$('lp').value='';$('logd').showModal()};
 if(CL){$('lseg').onclick=e=>{const b=e.target.closest('button');if(b)lset(b.dataset.m)};$('lx').onclick=()=>shut($('logd'));
@@ -385,7 +386,7 @@ const bands=L=>{if(!L.length)return[];const ts=L.filter(l=>l.w>l.h*3).map(l=>l.t
  for(const l of B){const r=R.at(-1);if(r&&Math.abs(l.Y-r.Y)<Math.min(l.h,r.h)*.55){r.c.push(l);r.Y=r.c.reduce((n,x)=>n+x.Y,0)/r.c.length}else R.push({Y:l.Y,h:l.h,c:[l]})}
  for(const r of R){r.c.sort((a,b)=>a.X-b.X);r.h=Math.max(...r.c.map(x=>x.h));r.s=r.c.map(x=>x.s).join(' ')}return R};
 const MON=/([+＋\-−－])?\s*[¥￥]?\s*(\d{1,3}(?:[,，]\d{3})+(?:[.．]\d{1,2})?|\d+[.．]\d{1,2}(?!\d)|(?<=[¥￥]\s*)\d+|\d+(?=\s*元))(?!\s*[%折:：\-年月\/]|\d)/g;
-function receipt(L){const R=bands(L),all=R.map(r=>r.s).join('\n'),mh=L.map(l=>l.h).sort((a,b)=>a-b)[L.length>>1]||1,out={};
+function receipt(L){refresh();const R=bands(L),all=R.map(r=>r.s).join('\n'),mh=L.map(l=>l.h).sort((a,b)=>a-b)[L.length>>1]||1,out={};
  const money=t=>[...t.replace(/[Oo](?=\d)|(?<=[\d.])[Oo]/g,'0').matchAll(MON)].map(m=>({a:cents(m[2].replace('．','.')),g:/[+＋]/.test(m[1]||'')?1:/[-−－]/.test(m[1]||'')?-1:0})).filter(m=>m.a>0&&m.a<1e9);
  /* 金额：看它前面写的是什么 */
  const LAB=[[/实付|实际支付|实收款|本次支付|支付金额|付款金额|交易金额|消费金额|amount\s*paid/i,100],[/应付|应收|需付|合计|总计|总额|总价|共计|订单金额|grand\s*total|amount\s*due/i,80],[/^\s*(total|金额)\b/i,60],[/实收/,/找零|找回/.test(all)?20:95],[/小计|subtotal/i,30]],NOT=/优惠|折扣|立减|满减|原价|单价|找零|找回|余额|积分|税额|税率|已省|红包抵|券|押金|件数|数量/;
@@ -415,7 +416,7 @@ function receipt(L){const R=bands(L),all=R.map(r=>r.s).join('\n'),mh=L.map(l=>l.
  out.n=n.slice(0,30);out.p=p.replace(/^[\s:：]+/,'').slice(0,40);out.pay=val(/^(付款方式|支付方式|收.付款方式|退回账户|付款账户|扣款方式)/)||(/小荷包/.test(all)?'小荷包':'');
  /* 类别和账户 */
  const goods=val(/^(商品说明|商品|品名)(?!单)/),g=guess(n)||guess(goods)||guess(all.replace(/支付|付款|收单机构.*/g,''));let c=g?.c;if(out.k==='in')c=/退款/.test(all)?'退款':IN.includes(c)?c:'其他进账';else if(!c||IN.includes(c))c='其他';out.c=c;
- out.f=payFund(out.pay,c)||(out.k==='in'?g&&!IN.includes(g.c)?catFund(g.c):funds()[0]?.id:catFund(c))||'live';if(out.f==='big'&&/^(吃饭|咖啡甜点)$/.test(c))out.c='旅行吃喝';
+ out.f=payFund(out.pay,c)||(out.k==='in'?g&&!IN.includes(g.c)?catFund(g.c):firstF():catFund(c))||firstF();if(out.k==='out')out.c=fitCat(c,out.f);
  return out}
 /* 照片只留在这台设备里 */
 const pics=(()=>{let P;const db=()=>P??=new Promise((y,n)=>{const r=indexedDB.open('suishou-pics',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)}),run=(m,f)=>db().then(d=>new Promise((y,n)=>{const q=f(d.transaction('p',m).objectStore('p'));q.onsuccess=()=>y(q.result);q.onerror=()=>n(q.error)}));
@@ -437,10 +438,10 @@ const snapPut=async o=>{if(month!==o.d.slice(0,7)){month=o.d.slice(0,7);fDay=''}
 const saveSet=d=>save('settings',{...d,u:Date.now()});
 /* ---------- 示例 ---------- */
 let demo=0,real={},skin=1,V=null,S=null;
-const DEMO=[[1,'食堂','吃饭',14],[1,'奶茶','咖啡甜点',16],[2,'食堂','吃饭',12.5],[2,'打印','学习',6],[3,'食堂','吃饭',15],[3,'地铁','交通',4],[4,'火锅','吃饭',88],[5,'超市','日用',63.4],[6,'食堂','吃饭',13],[6,'手冲','咖啡甜点',32],[7,'电影','演出电影',45],[8,'话费','日用',39],[8,'食堂','吃饭',16],[9,'画材','学习',126],[10,'水果','咖啡甜点',22.6],[11,'Claude','会员',145],[12,'耳机','数码',329],[13,'食堂','吃饭',14],[13,'蛋糕','咖啡甜点',28],[14,'打车','交通',27.8],[15,'高铁','车票酒店',186],[15,'酒店','车票酒店',268],[16,'特色菜','旅行吃喝',128],[16,'食堂','吃饭',12],[17,'教材','学习',58],[18,'聚餐','吃饭',96],[19,'下午茶','咖啡甜点',58],[20,'存储卡','数码',169],[21,'理发','日用',45],[22,'香水','衣服香水',260],[22,'食堂','吃饭',13],[23,'QQ音乐','会员',15],[24,'礼物','人情',99],[25,'烧烤','吃饭',72],[26,'奶茶','咖啡甜点',17],[26,'捐款','善事',50],[27,'超市','日用',41.2],[28,'早饭','吃饭',7.5],[28,'食堂','吃饭',14],[29,'打印','学习',9],[30,'咖啡','咖啡甜点',18],[31,'晚饭','吃饭',36]];
-const DEMOF={live:[0,120000],joy:[12000,70000],big:[260000,60000],sub:[3000,20000],good:[50000,10000]};
+const DEMO=[[1,'食堂','餐饮',14],[1,'奶茶','零食饮料',16],[2,'食堂','餐饮',12.5],[2,'打印','学习',6],[3,'食堂','餐饮',15],[3,'地铁','交通',4],[4,'火锅','餐饮',88],[5,'超市','日用',63.4],[6,'食堂','餐饮',13],[6,'咖啡','零食饮料',32],[7,'电影','娱乐',45],[8,'话费','日用',39],[8,'食堂','餐饮',16],[9,'画材','学习',126],[10,'水果','零食饮料',22.6],[11,'视频会员','会员',25],[12,'耳机','数码',329],[13,'食堂','餐饮',14],[13,'蛋糕','零食饮料',28],[14,'打车','交通',27.8],[15,'高铁','旅行',186],[15,'酒店','旅行',268],[16,'特色菜','旅行',128],[16,'食堂','餐饮',12],[17,'教材','学习',58],[18,'聚餐','餐饮',96],[19,'下午茶','零食饮料',58],[20,'存储卡','数码',169],[21,'理发','日用',45],[22,'外套','购物',260],[22,'食堂','餐饮',13],[23,'QQ音乐','会员',15],[24,'礼物','人情',99],[25,'烧烤','餐饮',72],[26,'奶茶','零食饮料',17],[26,'捐款','人情',50],[27,'超市','日用',41.2],[28,'早饭','餐饮',7.5],[28,'食堂','餐饮',14],[29,'打印','学习',9],[30,'咖啡','零食饮料',18],[31,'晚饭','餐饮',36]];
+const DEMOF={live:[0,150000],fun:[12000,120000],trip:[180000,50000],save:[600000,50000]};
 const sample=()=>{const t=today(),m=+t.slice(8)>9?t.slice(0,7):addM(t.slice(0,7),-1),end=m===t.slice(0,7)?+t.slice(8):dim(m),I={};DEMO.forEach(([d,n,c,a],i)=>{if(d<=end)I['e'+i]={a:Math.round(a*100),k:'out',c,f:'',n,d:`${m}-${String(d).padStart(2,0)}`,t:'',s:i,r:'',o:''}});
- const F={};for(const k in DEMOF){const[o,a]=DEMOF[k];F[k]={...(real.settings?.funds?.[k]||{}),o,m:a,d:1};I['p'+k]={a,k:'in',c:'进账',f:k,n:'',d:m+'-01',t:'',s:0,r:'fund:'+k,o:''}}return{m,d:{settings:{funds:F},['m-'+m]:{items:I}}}};
+ const F={};for(const k in DEMOF){const[o,a]=DEMOF[k];F[k]={o,m:a,d:1};I['p'+k]={a,k:'in',c:'进账',f:k,n:'',d:m+'-01',t:'',s:0,r:'fund:'+k,o:''}}return{m,d:{settings:{funds:F},['m-'+m]:{items:I}}}};
 const KEYD='suishou-own',own=()=>{try{return localStorage.getItem(KEYD)}catch{return''}};
 /* 云端或本机的账本来了：还没开始用就先放示例，用过就直接打开 */
 const used=d=>Object.keys(d).some(k=>/^m-/.test(k)&&Object.values(d[k].items||{}).some(Boolean))||Object.values(d.settings?.funds||{}).some(f=>f&&(f.o!=null||f.m>0))||Object.keys(d.settings?.fixed||{}).length>0;
@@ -458,7 +459,7 @@ const num=(c,s)=>yuan(c,s).replace('¥','');
 const trim=c=>num(c).replace(/(\.\d)0$/,'$1'),whole=c=>Math.floor(Math.abs(c)/100).toLocaleString('en-US'),big=c=>`<i>¥</i>${whole(c)}`;
 const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
 const flip=h=>h==='#17171b'&&dark()?'#f4f4f6':h;
-const shade=c=>{const f=CAT[c]?.[1];if(f)return flip(f);const x=custom().findIndex(x=>x.n===c);return x>=0?MORE[x%MORE.length]:IN.includes(c)?'var(--ink)':'#a5a4ad'};
+const shade=c=>{const f=CAT[c]?.c;if(f)return flip(f);const x=custom().findIndex(x=>x.n===c);return x>=0?MORE[x%MORE.length]:IN.includes(c)?'var(--ink)':'#a5a4ad'};
 const hue=shade;
 /* 到下次进账还有几天（含今天） */
 const till=d=>{const t=today(),day=Math.min(d||1,28),m=+t.slice(8)<day?t.slice(0,7):addM(t.slice(0,7),1);return Math.round((new Date(`${m}-${String(day).padStart(2,0)}T00:00Z`)-new Date(t+'T00:00Z'))/864e5)};
@@ -467,10 +468,10 @@ function state(){const now=today(),cur=month===now.slice(0,7),all=items(month),o
  const F=funds().map(f=>({...f,ok:f.o!=null||f.m>0,bal:(f.o||0)+(net[f.id]||0),out:o.reduce((s,x)=>s+(fundOf(x)===f.id?x.a:0),0),inn:all.reduce((s,x)=>s+(x.k==='in'&&fundOf(x)===f.id?x.a:0),0)}));
  const sel=F.find(f=>f.id===fFund)||F[0]||{n:'',s:'',bal:0,out:0},plan=F.reduce((s,f)=>s+(f.m||0),0),n=dim(month),live=cur&&sel.ok,rest=till(sel.d);
  return{month,cur,all,o,out,F,sel,plan,rest,live,n,day:cur?+now.slice(8):n,num:live?sel.bal:sel.out,over:live&&sel.bal<0,
-  label:live?sel.n+(sel.bal<0?'超了':sel.id==='live'?'还能花':'还剩'):sel.n+'花了',
-  sub:!live?(cur?'':sel.w||''):sel.id==='live'&&sel.bal>=0?`每天 ¥${whole(Math.floor(sel.bal/rest/100)*100)}，还有 ${rest} 天`:`${sel.w?sel.w+'，':''}这个月花了 ¥${trim(sel.out)}`,
+  label:live?sel.n+(sel.bal<0?'超了':sel.id===F[0].id?'还能花':'还剩'):sel.n+'花了',
+  sub:!live?(cur?'':sel.w||''):sel.id===F[0].id&&sel.bal>=0?`每天 ¥${whole(Math.floor(sel.bal/rest/100)*100)}，还有 ${rest} 天`:`${sel.w?sel.w+'，':''}这个月花了 ¥${trim(sel.out)}`,
   D:group(o,x=>+x.d.slice(8)),C:Object.entries(group(o,x=>x.c)).sort((a,b)=>b[1]-a[1])}}
-function draw(){if(fFund&&!funds().some(f=>f.id===fFund))fFund='';S=state();const{cur,out,n}=S;
+function draw(){refresh();if(fFund&&!funds().some(f=>f.id===fFund))fFund='';S=state();const{cur,out,n}=S;
  $('mname').textContent=month.slice(0,4)===today().slice(0,4)?+month.slice(5)+' 月':month.slice(0,4)+'.'+ +month.slice(5);$('mname').title=month.slice(0,4)+' 年';$('fwd').disabled=cur;
  $('sl').textContent=S.label;$('sv').title=yuan(S.num);$('sv').innerHTML=big(S.num);$('sd').textContent=S.sub;$('setb').hidden=S.F.some(f=>f.ok);
  $('demo').hidden=!demo;
@@ -484,10 +485,10 @@ function draw(){if(fFund&&!funds().some(f=>f.id===fFund))fFund='';S=state();cons
  const cm=C[0]?.[1]||1;
  $('cats').innerHTML=C.map(([c,v])=>`<button class="cat" data-c="${esc(c)}" aria-pressed="${fCat===c}" style="--h:${shade(c)}"><span>${esc(c)}</span><i style="width:${Math.max(1,v/cm*100)}%"></i><span>${yuan(v)}</span></button>`).join('');
  rows();fixed();
- $('cc').innerHTML=Object.entries(set().cats||{}).filter(([,v])=>v).map(([i,v])=>`<button data-x="${esc(i)}" aria-label="去掉类别 ${esc(v.n||v)}">${esc(v.n||v)}　✕</button>`).join('');
+ if($('kd').open)kdraw();
  if(!$('af').contains(document.activeElement))ftable();
  if(document.activeElement!==$('fc')){const v=$('fc').value||'会员';$('fc').innerHTML=opts('out',v)}
- if(document.activeElement!==$('cu'))$('cu').innerHTML=optf($('cu').value||'joy');
+ if(document.activeElement!==$('cu'))$('cu').innerHTML=optf($('cu').value||firstF());
  chips();V?.draw(S)}
 const waiting=()=>$('app').classList.contains('wait');
 function rows(){
@@ -510,22 +511,23 @@ function fixed(){const F=Object.entries(set().fixed||{}).filter(([,v])=>v),m=tod
  const s=document.createElement('span'),su=pay.reduce((t,x)=>t+x.a,0);s.textContent=[pay.length&&`${pay.length} 个账户进账 ${yuan(su)}`,out.length&&out.map(x=>`${x.n} ${yuan(x.a)}`).join('、')].filter(Boolean).join('，');const x=document.createElement('button');x.className='b';x.textContent='记上';
  x.onclick=()=>{x.disabled=true;put(l).then(()=>toast(`记上了 ${l.length} 笔`,'撤销',()=>l.forEach(o=>drop(o).catch(fail))),fail)};b.append(s,x)}
 /* ---------- 记一笔 ---------- */
-let cur=null;
+let cur=null,pickD=0;
 /* 平时是各个账户还剩多少，点一下只看那一个；打字时变成改账户和类别 */
 function chips(){const p=$('pc'),F=S?.F||[];p.classList.toggle('on',!!cur);const L=x=>x.length;
  p.innerHTML=cur?F.map(f=>`<button type="button" class="fd" data-f="${esc(f.id)}" aria-pressed="${f.id===cur.f}" style="--h:${f.c}">${esc(f.s)}</button>`).join('')+'<i class="bar"></i>'+(cur.k==='in'?IN:outs().filter(c=>catFund(c)===cur.f||c===cur.c)).map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cur.c}" style="--h:${shade(c)}">${esc(c)}</button>`).join('')
   :F.map(f=>`<button type="button" class="fd" data-f="${esc(f.id)}" aria-pressed="${fFund===f.id}" style="--h:${f.c}">${esc(f.s)} <span>${f.ok?trim(f.bal):f.out?trim(f.out):''}</span></button>`).join('')}
 function look(){const t=$('q').value;cur=t.trim()?parse(t):null;
  if(cur&&pick){cur.c=pick;const k=IN.includes(pick)?'in':'out';if(k!==cur.k||!pickF)cur.f=k==='in'?cur.f:catFund(pick);cur.k=k}
- if(cur&&pickF){cur.f=pickF;if(cur.k==='out'){if(pickF==='big'&&/^(吃饭|咖啡甜点)$/.test(cur.c))cur.c='旅行吃喝';else if(cur.c==='其他'&&pickF==='sub')cur.c='会员';else if(cur.c==='其他'&&pickF==='good')cur.c='善事'}}
+ if(cur&&pickF){cur.f=pickF;if(cur.k==='out')cur.c=fitCat(cur.c,pickF)}
+ if(cur&&pickD)cur.d=shift(today(),-pickD);
  const ok=cur&&cur.a>0;$('qs').disabled=!ok;const f=cur&&S?.F.find(x=>x.id===cur.f);
  $('pv').innerHTML=!cur?'':!ok?'还差金额':`<b>${cur.k==='in'?yuan(cur.a,1):yuan(cur.a)}</b> ${esc([f?.n,cur.c,cur.d===today()?'':`${+cur.d.slice(5,7)} 月 ${+cur.d.slice(8)} 日`,cur.t&&'#'+cur.t].filter(Boolean).join('，'))}`;
  chips();V?.look?.(ok?cur:null);keep()}
-$('q').oninput=()=>{if(!$('q').value){pick=null;pickF=''}look()};
+$('q').oninput=()=>{if(!$('q').value){pick=null;pickF='';pickD=0}look()};
 $('pc').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(cur){if(b.dataset.f)pickF=b.dataset.f;else pick=b.dataset.c;look();if(!coarse())$('q').focus()}else{fFund=fFund===b.dataset.f?'':b.dataset.f;draw()}};
 $('qf').onsubmit=async e=>{e.preventDefault();look();if(!cur?.a)return;
- const o={id:uid(),...cur,s:Date.now()},t=$('q').value,p=pick,pf=pickF,F=S.F.find(x=>x.id===o.f);V?.add?.(o);if(skin===2)snd.play('p1',1,1,.07);$('q').value='';pick=null;pickF='';cur=null;look();if(month!==o.d.slice(0,7)){month=o.d.slice(0,7);fDay=''}
- try{if(!ready){const was=demo;toast('正在连账本，连上就存');await opened;if(demo&&!was){try{localStorage.setItem(KEYD,'1')}catch{}window.__own=1;arrive(real)}}await put([o]);const b=F?.ok?`，${F.s}剩 ${trim(F.bal+(o.k==='in'?o.a:-o.a))}`:'';toast(`${o.n||o.c} ${yuan(o.a)}${b}`,'撤销',()=>{snd.play('tear');drop(o).catch(fail)})}catch(x){fail(x);V?.draw(S);if(!$('q').value){$('q').value=t;pick=p;pickF=pf;look()}}};
+ const o={id:uid(),...cur,s:Date.now()},t=$('q').value,p=pick,pf=pickF,pd=pickD,F=S.F.find(x=>x.id===o.f);V?.add?.(o);if(skin===2)snd.play('p1',1,1,.07);$('q').value='';pick=null;pickF='';pickD=0;cur=null;look();if(month!==o.d.slice(0,7)){month=o.d.slice(0,7);fDay=''}
+ try{if(!ready){const was=demo;toast('正在连账本，连上就存');await opened;if(demo&&!was){try{localStorage.setItem(KEYD,'1')}catch{}window.__own=1;arrive(real)}}await put([o]);const b=F?.ok?`，${F.s}剩 ${trim(F.bal+(o.k==='in'?o.a:-o.a))}`:'';toast(`${o.n||o.c} ${yuan(o.a)}${b}`,'撤销',()=>{snd.play('tear');drop(o).catch(fail)})}catch(x){fail(x);V?.draw(S);if(!$('q').value){$('q').value=t;pick=p;pickF=pf;pickD=pd;look()}}};
 /* ---------- 改和删 ---------- */
 /* 选项都排开来点，不用下拉框 */
 const chipset=()=>{for(const b of document.querySelectorAll('#ed .chips,#ed .seg')){const t=$(b.dataset.for);if(b.className==='chips')b.innerHTML=[...t.options].map(o=>`<button type="button" data-v="${esc(o.value)}" style="--h:${b.dataset.for==='eu'?funds().find(f=>f.id===o.value)?.c||'#a5a4ad':shade(o.value)}">${esc(b.dataset.for==='eu'?funds().find(f=>f.id===o.value)?.s||o.text:o.text)}</button>`).join('');for(const c of b.children)c.setAttribute('aria-pressed',c.dataset.v===t.value)}};
@@ -554,7 +556,7 @@ $('accts').onclick=e=>{const b=e.target.closest('button');if(b){fFund=fFund===b.
 $('tags').onclick=e=>{const b=e.target.closest('button');if(b){fTag=fTag===b.dataset.t?'':b.dataset.t;draw()}};
 $('s').oninput=rows;$('all').onclick=()=>{allM=allM?0:1;$('all').setAttribute('aria-pressed',!!allM);$('all').textContent=allM?'全部月份':'搜全部月份';rows()};$('more').onclick=()=>{shown+=100;rows()};
 const setup=f=>{ftable();acv();if(!$('setd').open){$('setd').showModal();$('setd').scrollTop=0}if(f)($(f)||$('af').querySelector('input'))?.focus()};$('oset').onclick=()=>setup();$('setb').onclick=()=>setup('a1st');$('sx').onclick=()=>shut($('setd'));
-for(const d of document.querySelectorAll('dialog')){d.addEventListener('click',e=>{if(e.target===d||d.id==='big')shut(d)});d.addEventListener('cancel',e=>{e.preventDefault();shut(d)})}
+for(const d of document.querySelectorAll('dialog')){d.addEventListener('click',e=>{if(e.target===d||d.id==='big')shut(d)});d.addEventListener('close',()=>{if(d.contains($('toast')))document.body.append($('toast'))});d.addEventListener('cancel',e=>{e.preventDefault();shut(d)})}
 /* ---------- 账户 ---------- */
 function ftable(){$('atab').innerHTML=(S?.F||[]).map((f,i)=>`<div class="ar" data-f="${esc(f.id)}" style="--h:${f.c}"><button type="button" class="ab"><b>${esc(f.n)}</b><span>${esc(f.w||'写上钱放在哪')}${f.m>0?`，每月 ${f.d||1} 号进`:''}</span></button><label>现在有<input inputmode="decimal" data-k="o"${i?'':' id="a1st"'} value="${f.ok?f.bal/100:''}" placeholder="0"></label><label>每月进<input inputmode="decimal" data-k="m" value="${f.m?f.m/100:''}" placeholder="0"></label></div>`).join('')}
 $('af').onsubmit=e=>{e.preventDefault();if(!ready)return;const F={};for(const r of $('atab').children){const id=r.dataset.f,f=S.F.find(x=>x.id===id),v=k=>r.querySelector(`[data-k=${k}]`).value.trim(),o=v('o'),m=Math.abs(cents(v('m'))),c={};
@@ -571,8 +573,26 @@ $('foff').onclick=()=>{const f=ef;shut($('fdg'));saveSet({funds:{[f.id]:{off:1}}
 $('fd').innerHTML=Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1} 号</option>`).join('');
 $('ff').onsubmit=e=>{e.preventDefault();const n=$('fn').value.trim(),a=Math.abs(cents($('fa').value));if(!ready||!n||!a){toast('写上名字和金额');return}saveSet({fixed:{[uid()]:{n,a,c:$('fc').value,day:+$('fd').value}}}).then(()=>{$('fn').value=$('fa').value=''},fail)};
 $('fix').onclick=e=>{const i=e.target.dataset?.fx;if(!i)return;const v=set().fixed[i];saveSet({fixed:{[i]:null}}).then(()=>toast(`去掉了：${v.n}`,'撤销',()=>saveSet({fixed:{[i]:v}}).catch(fail)),fail)};
-$('cf').onsubmit=e=>{e.preventDefault();const n=$('cn').value.trim();if(!ready||!n||outs().includes(n)||IN.includes(n))return;saveSet({cats:{[uid()]:{n,f:$('cu').value}}}).then(()=>{$('cn').value='';look()},fail)};
-$('cc').onclick=e=>{const i=e.target.dataset?.x;if(i)saveSet({cats:{[i]:null}}).catch(fail)};
+/* ---------- 类别和按键：平时点一个就用，点“改按键”就换位置、增减 ---------- */
+let kedit=0,kslot=0;
+const kopen=(e,i)=>{kedit=e?1:0;kslot=i||0;kdraw();if(!$('kd').open)$('kd').showModal();$('kd').scrollTop=0};
+function kdraw(){const K=keysOf(),all=outs(),c=cur?.c||pick;$('kd').classList.toggle('edit',!!kedit);$('ked').textContent=kedit?'改好了':'改按键';$('ked').setAttribute('aria-pressed',!!kedit);
+ $('kslots').hidden=!kedit;$('kslots').innerHTML=[...Array(7).keys()].map(i=>`<button type="button" data-i="${i}" aria-pressed="${i===kslot}"${K[i]?` style="--h:${shade(K[i])}"`:' class="no"'}>${esc(K[i]||'空')}</button>`).join('')+'<span>更多</span>';
+ $('kall').innerHTML=all.map(x=>`<span class="kc" style="--h:${shade(x)}"><button type="button" data-c="${esc(x)}" aria-pressed="${kedit?K.includes(x):x===c}">${esc(x)}</button>${kedit&&x!=='其他'?`<button type="button" class="kx" data-x="${esc(x)}" aria-label="去掉 ${esc(x)}"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button>`:''}</span>`).join('');
+ $('kadd').hidden=!kedit;if(document.activeElement!==$('cu'))$('cu').innerHTML=optf($('cu').value||firstF())}
+$('ked').onclick=()=>{kedit=kedit?0:1;kdraw()};$('kx').onclick=()=>shut($('kd'));$('okeys').onclick=()=>kopen(1);
+$('kslots').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i===kslot&&keysOf()[i]){const K=keysOf();K[i]='';setKeys(K)}else{kslot=i;kdraw()}};
+const setKeys=K=>saveSet({keys:Array.from({length:7},(_,i)=>K[i]||'').join('|')}).then(()=>{kdraw();V?.look?.(cur?.a?cur:null)},fail);
+$('kall').onclick=e=>{const x=e.target.closest('.kx');if(x){const c=x.dataset.x,mine=Object.entries(set().cats||{}).filter(([,v])=>v&&(v.n||v)===c),K=keysOf().map(k=>k===c?'':k),old=set().keys??KEY0;
+  saveSet({cats:Object.fromEntries(mine.map(([i])=>[i,null])),hide:{[c]:CAT[c]?1:null},keys:K.join('|')}).then(()=>{kdraw();toast(`去掉了：${c}`,'撤销',()=>saveSet({cats:Object.fromEntries(mine),hide:{[c]:null},keys:old}).then(kdraw,fail))},fail);return}
+ const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;snd.play('u',.7);
+ if(!kedit){pick=c;pickF='';shut($('kd'));look();return}
+ const K=keysOf(),at=K.indexOf(c);if(at===kslot)return;if(at>=0)K[at]=K[kslot];K[kslot]=c;const n=K.findIndex((k,i)=>!k&&i>kslot);kslot=n>=0?n:Math.min(6,kslot+1);setKeys(K)};
+$('cf').onsubmit=e=>{e.preventDefault();const n=$('cn').value.trim().replace(/\|/g,'');if(!ready||!n)return;if(outs().includes(n)||IN.includes(n)){toast('已经有这个类别了');return}
+ const K=keysOf(),i=K.indexOf('');if(i>=0)K[i]=n;saveSet({...(CAT[n]?{hide:{[n]:null}}:{cats:{[uid()]:{n,f:$('cu').value}}}),keys:K.join('|')}).then(()=>{$('cn').value='';kdraw();look()},fail)};
+/* 登录后，界面和机身颜色也跟着账号走 */
+const applyLook=()=>{const l=set().look;if(!acc||!l||demo)return;let t='';try{t=localStorage.getItem('suishou-tone')||'';if(l.tone)localStorage.setItem('suishou-tone',l.tone);if(l.skin)localStorage.setItem(KS,l.skin)}catch{}if(l.skin&&l.skin!=skin&&SK[l.skin])wear(l.skin);else if(l.tone&&l.tone!==t)V?.theme?.()};
+const saveLook=o=>{if(acc&&ready&&!demo)saveSet({look:o}).catch(()=>{})};
 /* 明细开合 */
 const book=on=>{$('app').classList.toggle('open',on);$('obook').setAttribute('aria-expanded',on);V?.book?.(on);if(on){$('book').scrollTop=0;snd.play('u',.6)}};
 $('obook').onclick=()=>book(!$('app').classList.contains('open'));$('bx').onclick=()=>{book(false);$('obook').focus()};
@@ -584,13 +604,13 @@ document.addEventListener('pointerdown',e=>{const g=e.target.closest?.('[data-gr
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&$('app').classList.contains('open')){book(false);$('obook').focus()}});
 addEventListener('keydown',e=>{if(e.key.length===1&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&(document.activeElement===document.body||document.activeElement?.closest?.('#keys,#stage'))&&document.activeElement?.tagName!=='INPUT'&&e.key!==' '&&!document.querySelector('dialog[open]')&&!$('app').classList.contains('open'))$('q').focus()});
 /* 账单里写着用什么付的：认得出尾号就进那个账户；写着小荷包，就在小荷包的几个账户里按类别挑 */
-const payFund=(p,c)=>{if(!p)return'';const F=funds(),by=F.find(f=>(f.w||'').match(/\d{4}/g)?.some(n=>p.includes(n)));if(by)return by.id;const nm=F.find(f=>p.includes(f.n)||f.s.length>1&&p.includes(f.s));if(nm)return nm.id;if(/小荷包/.test(p)){const h=F.filter(f=>/小荷包/.test(f.w||'')),d=catFund(c);return(h.find(f=>f.id===d)||h.find(f=>f.id==='joy')||h[0])?.id||''}return''};
+const payFund=(p,c)=>{if(!p)return'';const F=funds(),by=F.find(f=>(f.w||'').match(/\d{4}/g)?.some(n=>p.includes(n)));if(by)return by.id;const nm=F.find(f=>p.includes(f.n)||f.s.length>1&&p.includes(f.s));if(nm)return nm.id;if(/小荷包/.test(p)){const h=F.filter(f=>/小荷包/.test(f.w||'')),d=catFund(c);return(h.find(f=>f.id===d)||h[0])?.id||''}return''};
 /* ---------- 导入导出 ---------- */
 const csv=t=>{const r=[];let c='',l=[],q=0;for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"')t[i+1]==='"'?(c+='"',i++):q=0;else c+=x}else if(x==='"')q=1;else if(x===','){l.push(c);c=''}else if(x==='\n'){l.push(c);r.push(l);l=[];c=''}else if(x!=='\r')c+=x}l.push(c);r.push(l);return r};
 const bill=R=>{const h=R.findIndex(r=>r.some(c=>String(c).trim()==='交易时间'));if(h<0)return null;const H=R[h].map(c=>String(c??'').trim()),at=(...n)=>H.findIndex(c=>n.some(x=>c===x||c.startsWith(x+'(')||c.startsWith(x+'（'))),I={t:at('交易时间'),io:at('收/支'),a:at('金额'),w:at('交易对方'),g:at('商品说明','商品'),y:at('交易分类','交易类型'),o:at('交易单号','交易订单号'),s:at('当前状态','交易状态'),p:at('收/付款方式','支付方式')};if(I.io<0||I.a<0)return null;
  const L=[];let skip=0;for(const r of R.slice(h+1)){const v=i=>i<0?'':String(r[i]??'').trim(),d=(/(\d{4})[-\/年](\d{1,2})[-\/月](\d{1,2})/.exec(v(I.t))||[]).slice(1).map(x=>x.padStart(2,0)).join('-'),a=Math.abs(cents(v(I.a))),io=v(I.io);if(!good(d))continue;if(!a||!/^(支出|收入)$/.test(io)||/关闭|失败|已全额退款/.test(v(I.s))){skip++;continue}
   const k=io==='收入'?'in':'out',w=v(I.w),g=v(I.g),G=guess([w,g,v(I.y)].join(' ')),fit=G&&(IN.includes(G.c)?'in':'out')===k,y=v(I.y);
-  const c=fit?G.c:k==='in'?/红包/.test(y)?'红包':'其他进账':/餐饮/.test(y)?'吃饭':/交通/.test(y)?'交通':/服饰/.test(y)?'衣服香水':/日用|充值|家居/.test(y)?'日用':/红包|转账/.test(y)?'人情':/教育/.test(y)?'学习':'其他';
+  const c=fit?G.c:k==='in'?/红包/.test(y)?'红包':'其他进账':/餐饮/.test(y)?nearCat('吃饭','餐饮'):/交通/.test(y)?'交通':/服饰/.test(y)?nearCat('衣服香水','购物'):/日用|充值|家居/.test(y)?'日用':/红包|转账/.test(y)?'人情':/教育/.test(y)?'学习':'其他';
   const py=payFund(v(I.p),c);const o=v(I.o).replace(/[^\w]/g,'');L.push({f:py,id:o?'b'+o.slice(-40):uid(),a,k,c,n:[w,g].filter(x=>x&&x!=='/').join(' ').slice(0,60),d,o,s:Date.parse(v(I.t).replace(' ','T'))||Date.now()})}return{L,skip}};
 const lib=()=>window.XLSX?1:new Promise((y,n)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=y;s.onerror=()=>n(new Error('lib'));document.head.append(s)});
 $('imp').onclick=()=>{if(demo)$('mine').onclick();$('file').click()};
@@ -604,7 +624,8 @@ const sheet=()=>'\ufeff'+[['日期','时间','收支','账户','类别','金额'
 const pack=async()=>{const j=JSON.stringify(docs),b=new Uint8Array(await new Response(new Blob([j]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());let t='';for(let i=0;i<b.length;i+=8192)t+=String.fromCharCode(...b.subarray(i,i+8192));return'账目'+btoa(t)};
 const unpack=async t=>{const m=/账目([A-Za-z0-9+/=\s]+)/.exec(t);if(!m)throw 0;const r=atob(m[1].replace(/\s/g,'')),b=Uint8Array.from(r,c=>c.charCodeAt(0));return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text())};
 const mix=async d=>{let n=0;for(const k in d){if(!/^m-\d{4}-\d\d$/.test(k))continue;const I=d[k].items||{},M=docs[k]?.items||{},w={};for(const i in I){const a=M[i],b=I[i];if(!b){if(a){w[i]=null;n++}}else if(!a?!b.x:(b.u||b.s||0)>(a.u||a.s||0)){w[i]=b;if(!(b.x&&a?.x))n++}}if(Object.keys(w).length)await save(k,{items:w})}
- const s=d.settings;if(s&&(s.u||0)>(set().u||0)){await save('settings',s)}return n};
+ /* 设置：两边都改过就合在一起，听后改的；合完和对方不一样，就再传回去 */
+ const s=d.settings;if(s){const m=set(),k=(o)=>JSON.stringify(o,(a,v)=>a==='u'?undefined:v&&typeof v==='object'?Object.fromEntries(Object.entries(v).sort()):v),w=(s.u||0)>=(m.u||0)?merge(m,s):merge(s,m);if(k(w)!==k(m)||k(w)!==k(s))await save('settings',{...w,u:k(w)===k(s)?s.u||0:Date.now()})}applyLook();return n};
 $('pk').onclick=()=>{const t=pack();(navigator.clipboard?.write&&window.ClipboardItem?navigator.clipboard.write([new ClipboardItem({'text/plain':t.then(x=>new Blob([x],{type:'text/plain'}))})]):t.then(x=>navigator.clipboard.writeText(x))).then(()=>toast('复制好了，发给自己，到另一台粘贴'),async()=>{$('puf').hidden=false;$('pt').value=await t;$('pt').select();toast('按复制键拷走这段')})};
 $('pu').onclick=()=>{const o=$('puf').hidden;$('puf').hidden=!o;$('pu').setAttribute('aria-expanded',o);if(o)$('pt').focus()};
 $('puf').onsubmit=async e=>{e.preventDefault();if(!ready)return;let d;try{d=await unpack($('pt').value)}catch{toast('这段不对，请整段复制再粘贴');return}if(demo){try{localStorage.setItem(KEYD,'1')}catch{}window.__own=1;arrive(real)}try{const n=await mix(d);$('pt').value='';$('puf').hidden=true;toast(n?`合进来 ${n} 笔`:'两边已经一样了')}catch(x){fail(x)}};
@@ -679,50 +700,53 @@ const skin1=(()=>{
 const skin2=(()=>{
  const K=[[86.0,201.0,74,34,"c"],[168.7,201.0,74,34,"c"],[251.4,201.0,74,34,"c"],[334.1,201.0,74,34,"c"],[86.0,247.0,74,34,"c"],[168.7,247.0,74,34,"c"],[251.4,247.0,74,34,"c"],[334.1,247.0,74,34,"c"],[96.0,303.0,54,54,"n"],[178.7,303.0,54,54,"n"],[261.4,303.0,54,54,"n"],[96.0,366.0,54,54,"n"],[178.7,366.0,54,54,"n"],[261.4,366.0,54,54,"n"],[96.0,429.0,54,54,"n"],[178.7,429.0,54,54,"n"],[261.4,429.0,54,54,"n"],[96.0,492.0,54,54,"n"],[178.7,492.0,54,54,"n"],[261.4,492.0,54,54,"n"],[344.1,303.0,54,54,"n"],[344.1,366.0,54,54,"n"],[344.1,429.0,54,117,"h"]],still=matchMedia('(prefers-reduced-motion:reduce)');
  const TONE={red:{m:'#ce341e',ml:'#fff4ee',kl:'#fff1ea',hl:'#b3280f',acc:'#ae2110',onacc:'#fff'},blue:{m:'#92b4c7',ml:'#10232f',kl:'#10232f',hl:'#fff4ee',acc:'#2d5468',onacc:'#fff'},yellow:{m:'#e0ba5a',ml:'#261a02',kl:'#2a1d04',hl:'#fff4e0',acc:'#76551c',onacc:'#fff'},black:{m:'#18181a',ml:'#f3f3f3',kl:'#ededed',hl:'#2a0703',acc:'#1b1917',onacc:'#fff'}},CN={red:'红',blue:'蓝',yellow:'黄',black:'黑'};
- const DEL='<svg viewBox="0 0 24 24"><path d="M9 5h11v14H9l-6-7z"/><path d="m12 9.5 5 5M17 9.5l-5 5"/></svg>',NUM=['1','2','3','4','5','6','7','8','9','.','0','昨天','del','+','ok'];
- const FIRST=['吃饭','咖啡甜点','交通','日用','衣服香水','会员','车票酒店'];
+ const DEL='<svg viewBox="0 0 24 24"><path d="M9 5h11v14H9l-6-7z"/><path d="m12 9.5 5 5M17 9.5l-5 5"/></svg>',NUM=['1','2','3','4','5','6','7','8','9','.','0','C','del','+','ok'];
  let on=0,s=null,page=0,tone='',key='',seen=new Set(),fresh='',btn={};
  const saved=()=>{try{return localStorage.getItem('suishou-tone')}catch{return''}},ok=t=>TONE[t]?t:dark()?'black':'red';
  function paint(){tone=ok(tone||saved());const t=TONE[tone],a=document.documentElement.style;for(const k in t)a.setProperty('--'+k,t[k]);bar(t.m);const f=x=>`url(${new URL(`img/${tone}${x}.webp`,document.baseURI)})`;a.setProperty('--up',f(0));a.setProperty('--dn',f(1));const p=new Image;p.src=`img/${tone}1.webp`;for(const b of $('tone').children)b.setAttribute('aria-pressed',b.dataset.t===tone)}
- function size(){const W=$('app').clientWidth,H=$('app').clientHeight,ph=W<820,sf=$('saf'),st=ph?sf.offsetHeight:0,sb=ph?sf.offsetWidth:0,bot=sb?sb-6:8,nt=$('note').offsetHeight,note=ph&&nt?nt+6:0,gap=ph?bot+52:H<520?10:Math.max(28,H*.05);const u=ph?Math.min((W-16)/374,(H-gap-st-note-132)/524):H<520?(H-24)/560:Math.min(1.22,(H-gap)*.62/524,(W-510)/300);const a=$('app').style;a.setProperty('--u',u.toFixed(4)+'px');a.setProperty('--gap',gap+'px');a.setProperty('--bot',bot+'px');a.setProperty('--ptop',(ph?st+note+12:0)+'px');$('tset').hidden=!ph;(ph?$('tset'):$('rig')).append($('tone'));
+ function size(){const W=$('app').clientWidth,H=$('app').clientHeight,ph=W<820,sf=$('saf'),st=ph?sf.offsetHeight:0,sb=ph?parseFloat(getComputedStyle($('sbx')).width)||0:0,bot=sb?sb-6:8,nt=$('note').offsetHeight,note=ph&&nt?nt+6:0,gap=ph?bot+52:H<520?10:Math.max(28,H*.05);const u=ph?Math.min(W*.9/374,(H-gap-st-note-132)/524,1.7):H<520?(H-24)/560:Math.min(1.22,(H-gap)*.62/524,(W-510)/300);const a=$('app').style;a.setProperty('--u',u.toFixed(4)+'px');a.setProperty('--gap',gap+'px');a.setProperty('--bot',bot+'px');a.setProperty('--ptop',(ph?st+note+12:0)+'px');
   /* 点阵字只有放大整数倍才清楚：按屏幕密度取整 */
   const dp=devicePixelRatio||1,g=dp>=1.5?12/Math.round(dp):2,z=(n,v)=>a.setProperty(n,Math.max(12,Math.round(v/g)*g)+'px');z('--f1',47*u);z('--f2',26*u);z('--f3',18*u);z('--f4',14.5*u);z('--pf',ph?17:18);
   $('keys').querySelectorAll('button').forEach((b,i)=>{const[x,y,w,h]=K[i],e=4/u,L=x-e,T=y-e,X=w+2*e,Y=h+2*e;b.style.cssText=`left:${x*u}px;top:${y*u}px;width:${w*u}px;height:${h*u}px;--bs:${494*u}px ${694*u}px;--bp:${-L*u}px ${-T*u}px`})}
- /* 两排类别键：最后一个是换页 */
- const list=()=>(cur?.k==='in'||/[+＋]/.test($('q').value))?IN:(o=>[...FIRST.filter(c=>o.includes(c)),...o.filter(c=>!FIRST.includes(c))])(outs());
- function cats(){const l=list(),n=Math.ceil(l.length/7);page%=n;const g=l.slice(page*7,page*7+7),k=cur?cur.c:pick;for(let i=0;i<8;i++){const b=$('keys').children[i],c=i===7?'更多':g[i]||'';b.firstChild.textContent=c;b.disabled=!c;b.dataset.c=i===7?'':c;b.setAttribute('aria-pressed',!!c&&i<7&&c===k)}}
+ /* 两排类别键：前七个自己定，最后一个打开全部类别 */
+ function cats(){const inc=cur?.k==='in'||/[+＋]/.test($('q').value),g=inc?IN:keysOf(),k=cur?cur.c:pick,out=k&&!g.includes(k)&&!(cur&&!pick&&k==='其他');for(let i=0;i<8;i++){const b=$('keys').children[i],c=i===7?(out?k:'更多'):g[i]||'';b.firstChild.textContent=c;b.classList.toggle('no',!c);b.dataset.c=i===7?'':c;b.setAttribute('aria-label',c||'空按键，点一下来设');b.setAttribute('aria-pressed',i===7?!!out:!!c&&c===k)}}
  function press(k){const q=$('q');let t=q.value;if(k==='ok'){if(q.value.trim())$('qf').requestSubmit();return}
-  if(k==='del')t=t.slice(0,-1);else if(k==='+'){t=/[+＋]/.test(t)?t.replace(/[+＋]/,''):/\d/.test(t)?t.replace(/(\d[\d,.]*)(?!.*\d)/,'+$1'):t+'+';page=0;pick=null}
-  else if(k==='昨天'){const r=['','昨天','前天','大前天'],i=r.findIndex((x,i)=>i&&t.startsWith(x));const b=i>0?t.slice(r[i].length).trimStart():t;const n=(Math.max(0,i)+1)%4;t=(r[n]?r[n]+' ':'')+b}
+  if(k==='del')t=t.slice(0,-1);else if(k==='+'){t=/[+＋]/.test(t)?t.replace(/[+＋]/,''):/\d/.test(t)?t.replace(/(\d[\d,.]*)(?!.*\d)/,'+$1'):t+'+';pick=null}
+  else if(k==='C'){t='';pick=null;pickF='';pickD=0}
   else if(k==='.'){const m=/(\d*\.?\d*)$/.exec(t)[1];if(m.includes('.'))return;t+=m?'.':'0.'}
   else{const m=/\.(\d*)$/.exec(t);if(m&&m[1].length>=2)return;if(/[^\d.+＋ ]$/.test(t))t+=' ';t+=k}
   q.value=t;if(!t)pick=pick;look()}
- $('keys').innerHTML=K.map((k,i)=>{const n=NUM[i-8],c=k[4]==='c'?'c':k[4]==='h'?'h':n==='昨天'?'s':'';return `<button type="button" class="${c}"${n?` data-k="${n}" aria-label="${n==='del'?'删一格':n==='+'?'收入':n==='ok'?'记':n}"`:''}>${n==='del'?DEL:`<span>${n==='ok'?'记':n==='+'?'+':n||''}</span>`}</button>`}).join('');
+ $('keys').innerHTML=K.map((k,i)=>{const n=NUM[i-8],c=k[4]==='c'?'c':k[4]==='h'?'h':'';return `<button type="button" class="${c}"${n?` data-k="${n}" aria-label="${n==='C'?'清空':n==='del'?'删一格':n==='+'?'收入':n==='ok'?'记':n}"`:''}>${n==='del'?DEL:`<span>${n==='ok'?'记':n==='+'?'+':n||''}</span>`}</button>`}).join('');
  $('tone').innerHTML=Object.keys(TONE).map(t=>`<button data-t="${t}" aria-label="${CN[t]}色机身" style="--c:${t==='red'?'#d8402a':t==='blue'?'#a3c4d6':t==='yellow'?'#ecc766':'#2b2b2e'}"></button>`).join('');
- $('tone').onclick=e=>{const b=e.target.closest('button');if(!b)return;tone=b.dataset.t;try{localStorage.setItem('suishou-tone',tone)}catch{}snd.play('ok',.7);paint()};
+ $('tone').onclick=e=>{const b=e.target.closest('button');if(!b)return;tone=b.dataset.t;try{localStorage.setItem('suishou-tone',tone)}catch{}saveLook({tone});snd.play('ok',.7);paint()};
  for(const b of[...$('keys').children,...$('tone').children])hap(b);
- let hold,downed=0;const lift=()=>{for(const b of $('keys').querySelectorAll('.dn'))b.classList.remove('dn')};$('keys').onpointerdown=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;b.classList.add('dn');const ok=b.dataset.k;downed=1;buzz(ok==='ok'?18:9);ok==='ok'?snd.play('ok'):ok==='del'?snd.play('del',.9):snd.key();if(b.dataset.k==='del')hold=setTimeout(()=>{$('q').value='';pick=null;look()},520)};for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{clearTimeout(hold);if(downed){downed=0;setTimeout(()=>snd.up(),34)}setTimeout(lift,70)});
- $('keys').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k)press(b.dataset.k);else if(b.dataset.c){pick=pick===b.dataset.c?null:b.dataset.c;pickF='';look()}else{page++;cats()}};
+ let hold,downed=0,held=0;const lift=()=>{for(const b of $('keys').querySelectorAll('.dn'))b.classList.remove('dn')};$('keys').onpointerdown=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;b.classList.add('dn');const ok=b.dataset.k;downed=1;buzz(ok==='ok'?18:9);ok==='ok'?snd.play('ok'):ok==='del'?snd.play('del',.9):snd.key();if(b.dataset.k==='del')hold=setTimeout(()=>{$('q').value='';pick=null;pickF='';pickD=0;look()},520);else if(!b.dataset.k)hold=setTimeout(()=>{const i=[...$('keys').children].indexOf(b);held=1;lift();kopen(1,Math.min(6,i))},560)};for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{clearTimeout(hold);if(downed){downed=0;setTimeout(()=>snd.up(),34)}setTimeout(lift,70)});
+ $('keys').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(held){held=0;return}if(b.dataset.k)press(b.dataset.k);else if(b.dataset.c){pick=pick===b.dataset.c?null:b.dataset.c;pickF='';look()}else kopen(b.classList.contains('no'),[...$('keys').children].indexOf(b)%7)};
  const flash=b=>{if(!b)return;b.dataset.k==='ok'?snd.play('ok'):snd.key();b.classList.add('dn');setTimeout(()=>b.classList.remove('dn'),110)};
  addEventListener('keydown',e=>{if(!on||document.querySelector('dialog[open]')||$('app').classList.contains('open')||e.metaKey||e.ctrlKey)return;const k=e.key==='Backspace'?'del':e.key==='Enter'?'ok':e.key;const i=NUM.indexOf(k);if(i>=0)flash($('keys').children[8+i])});
  /* 小票 */
- const row=x=>`<button class="pr${x.id===fresh?' new':''}" data-i="${esc(x.id)}"><span>${esc(x.n||x.c)}</span>${fundOf(x)==='live'||(x.n||x.c)===sname(x)?'':`<em>${esc(sname(x))}</em>`}<b>${x.k==='in'?'+':''}${trim(x.a)}</b></button>`,sname=x=>s.F.find(f=>f.id===fundOf(x))?.s||'';
+ const row=x=>`<button class="pr${x.id===fresh?' new':''}" data-i="${esc(x.id)}"><span>${esc(x.n||x.c)}</span>${fundOf(x)===s.F[0]?.id||(x.n||x.c)===sname(x)?'':`<em>${esc(sname(x))}</em>`}<b>${x.k==='in'?'+':''}${trim(x.a)}</b></button>`,sname=x=>s.F.find(f=>f.id===fundOf(x))?.s||'';
  function print(){const l=[...s.all].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.s-b.s);let h=`<h2>${s.month.slice(0,4)} 年 ${+s.month.slice(5)} 月</h2>`,d='';for(const x of l){if(x.d!==d){d=x.d;h+=`<div class="pd"><span>${+d.slice(5,7)}.${d.slice(8)}</span><span>周${'日一二三四五六'[new Date(d+'T00:00Z').getUTCDay()]}</span></div>`}h+=row(x)}
   if(!s.cur&&s.o.length)h+=`<div class="pr pt"><span>合计</span><b>${trim(s.out)}</b></div>`;$('pi').innerHTML=h}
  $('pi').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=s.all.find(o=>o.id===b.dataset.i);if(x)edit(x)};
  function slip(){const l=s.F,ok=l.some(f=>f.ok);$('slip').innerHTML=`<span class="slipin"><span class="t"><span>${+s.month.slice(5)} 月</span><span>${s.live||ok&&s.cur?'':'花了'}</span></span><hr>${l.map(f=>`<span><span>${esc(f.s)}</span><span>${s.cur&&f.ok?(f.bal<0?'-':'')+trim(f.bal):trim(f.out)}</span></span>${f.w?`<span class="d"><span>${esc(f.w)}</span></span>`:''}`).join('')}<hr><span><span>${s.cur?'这个月':''}花了</span><span>${trim(s.out)}</span></span></span>`;$('slip').style.visibility=ok||s.o.length?'visible':'hidden'}
  $('slip').onclick=()=>book(true);
- function lcd(c){const p=$('pv'),q=$('q'),n=[...q.value].reduce((n,c)=>n+(c.charCodeAt(0)>255?2:1),0),z=s.sel;q.classList.toggle('l',n>11);q.classList.toggle('x',n>19);
-  const L=(t,r)=>p.innerHTML=`<button type="button" id="fs" aria-label="换账户，现在是${esc(t)}">${esc(t)}</button><span>${esc(r)}</span>`;
-  if(!q.value&&!pick)L(s.label,s.live&&!s.over&&z.id==='live'?'每天 '+whole(Math.floor(z.bal/s.rest/100)*100):'');
+ function lcd(c){const p=$('pv'),q=$('q'),n=[...q.value].reduce((n,c)=>n+(c.charCodeAt(0)>255?2:1),0),z=s.sel;q.classList.toggle('l',n>8);q.classList.toggle('x',n>16);$('dy').textContent=['今天','昨天','前天','大前天'][pickD];$('dy').classList.toggle('on',pickD>0);
+  const L=(t,r)=>p.innerHTML=`<button type="button" id="fs" aria-haspopup="menu" aria-expanded="false" aria-label="选账户，现在是${esc(t)}">${esc(t)}</button><span>${esc(r)}</span>`;
+  if(!q.value&&!pick)L(s.label,s.live&&!s.over&&z.id===s.F[0].id?'每天 '+whole(Math.floor(z.bal/s.rest/100)*100):'');
   else{const f=s.F.find(x=>x.id===(cur?.f||pickF||catFund(pick)))||z,day=cur&&cur.d!==today()?`${+cur.d.slice(5,7)}.${cur.d.slice(8)}`:'',k=cur?.c||pick||'';L(f.s+(k&&k!==f.s?' '+k:''),day||(f.ok?'剩 '+(cur?.a?trim(f.bal+(cur.k==='in'?cur.a:-cur.a)):trim(f.bal)):''))}
   q.placeholder=(s.over?'-':'')+whole(s.num)}
- $('lcd').addEventListener('click',e=>{if(!e.target.closest('#fs'))return;const l=s.F.map(f=>f.id),nx=x=>l[(l.indexOf(x)+1)%l.length];if($('q').value||pick){pickF=nx(cur?.f||pickF||catFund(pick));look()}else{fFund=nx(fFund||l[0]);if(fFund===l[0])fFund='';draw()}});
+ /* 屏幕左上角的小三角：拉下来是所有账户 */
+ const typing=()=>!!($('q').value||pick),menu=on=>{const m=$('fmenu');if(!on){m.hidden=true;$('fs')?.setAttribute('aria-expanded',false);return}const now=typing()?cur?.f||pickF||catFund(pick):s.sel.id;
+  m.innerHTML=s.F.map(f=>`<button type="button" role="menuitemradio" aria-checked="${f.id===now}" data-f="${esc(f.id)}" style="--h:${f.c}"><i></i><span>${esc(f.n)}</span><b>${f.ok?(f.bal<0?'-':'')+trim(f.bal):''}</b></button>`).join('')+'<button type="button" data-f=""><span>改账户</span></button>';m.hidden=false;$('fs')?.setAttribute('aria-expanded',true);snd.play('u',.7)};
+ $('lcd').addEventListener('click',e=>{if(e.target.closest('#dy')){pickD=(pickD+1)%4;snd.play('u',.7);look();return}if(!e.target.closest('#fs')){menu(0);return}menu($('fmenu').hidden)});
+ $('fmenu').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;menu(0);if(!f){setup();return}if(typing()){pickF=f;look()}else{fFund=f===s.F[0].id?'':f;draw()}};
+ document.addEventListener('pointerdown',e=>{if(!$('fmenu').hidden&&!e.target.closest('#fmenu,#fs'))menu(0)});addEventListener('keydown',e=>{if(e.key==='Escape')menu(0)});
  let turned=0;const feed=(ms,from)=>{if(still.matches)return;const p=$('pap');p.animate([{translate:'0 '+from},{translate:'0 0'}],{duration:ms,easing:`steps(${Math.round(ms/26)})`,fill:'backwards'})};
  const ro=new ResizeObserver(()=>on&&size());addEventListener('resize',()=>on&&size());
  return{
-  enter(){on=1;key='';$('lcd').append($('qf'));paint();ro.observe($('app'));ro.observe($('note'));ro.observe($('saf'));size()},
-  leave(){on=0;for(const k of['acc','onacc'])document.documentElement.style.removeProperty('--'+k);ro.disconnect();$('desk').append($('qf'),$('pc'));$('q').className='';$('tset').hidden=true;$('q').placeholder='午饭 18';$('pv').textContent=''},
+  enter(){on=1;key='';$('lcd').append($('qf'));$('dy').hidden=false;paint();ro.observe($('app'));ro.observe($('note'));ro.observe($('saf'));size()},
+  leave(){on=0;menu(0);$('dy').hidden=true;for(const k of['acc','onacc'])document.documentElement.style.removeProperty('--'+k);ro.disconnect();$('desk').append($('qf'),$('pc'));$('q').className='';$('q').placeholder='午饭 18';$('pv').textContent=''},
   draw(x){s=x;const k=x.month+demo,turn=k!==key;const go=()=>{print();slip();lcd(cur?.a?cur:null);cats();$('pl').scrollTop=0;if(turn){const ms=Math.min(1250,460+x.all.length*20);feed(ms,'100%');if(turned)snd.play('pl',.9)}turned=1;fresh=''};
    if(turn&&key&&!still.matches){key=k;snd.play('tear',.9);$('pap').animate([{translate:'0 0'},{translate:'0 -110%'}],{duration:300,easing:'cubic-bezier(.5,0,.9,.4)'}).finished.then(go,go)}else{key=k;go()}size()},
   look(c){if(!on||!s)return;cats();lcd(c)},add(o){fresh=o.id},theme(){tone='';paint()},dbg:()=>({u:$('app').style.getPropertyValue('--u'),gap:$('app').style.getPropertyValue('--gap')})}
@@ -730,18 +754,22 @@ const skin2=(()=>{
 /* ---------- 两个界面之间切换 ---------- */
 const SK={1:skin1,2:skin2},app=$('app'),KS='suishou-skin';
 function wear(n){n=SK[n]?+n:1;if(V)V.leave();app.classList.remove('open');$('obook').setAttribute('aria-expanded',false);skin=n;app.dataset.skin=n;document.documentElement.dataset.skin=n;V=SK[n];scrollTo(0,0);for(const b of $('pick3').children)b.setAttribute('aria-pressed',b.dataset.s==n);V.enter();if(ready||demo)V.draw(S||state());look()}
-$('pick3').onclick=e=>{const b=e.target.closest('button');if(b){wear(b.dataset.s);try{localStorage.setItem(KS,b.dataset.s)}catch{}history.replaceState?.(null,'','#'+b.dataset.s);keep()}};
+$('pick3').onclick=e=>{const b=e.target.closest('button');if(b){wear(b.dataset.s);try{localStorage.setItem(KS,b.dataset.s)}catch{}saveLook({skin:b.dataset.s});history.replaceState?.(null,'','#'+b.dataset.s);keep()}};
 const last=()=>{let k='';try{k=localStorage.getItem(KS)||''}catch{}return k||(coarse()||innerWidth<700?2:1)};
 new MutationObserver(()=>V?.theme?.()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>V?.theme?.());
 /* ---------- 图标 ---------- */
 const icon=()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#e9e9ee';x.beginPath();x.roundRect(12,12,232,232,54);x.fill();x.clip();for(const [X,Y,r,f] of [[92,176,62,'#f2431c'],[182,188,44,'#2046e6'],[168,104,40,'#ffc71f'],[90,84,28,'#17171b']]){x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}return c.toDataURL('image/png')};
+/* ---------- 量屏幕：每台手机高矮、刘海、底部横条都不一样，按真正看得见的那块来排 ---------- */
+const fit=()=>{const r=document.documentElement,sa=matchMedia('(display-mode:standalone)').matches||navigator.standalone,v=visualViewport,typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');let H=innerHeight;if(v&&!typing&&v.scale<1.02&&H-v.height>0&&H-v.height<140)H=Math.floor(v.height);
+ if(typing&&fit.h&&fit.w===innerWidth&&H<fit.h)H=fit.h;fit.h=H;fit.w=innerWidth;app.style.height=H+'px';const st=$('saf').offsetHeight,short=sa&&st>0&&Math.max(screen.height,screen.width)-H>20&&innerHeight>innerWidth;short?r.style.setProperty('--sb','0px'):r.style.removeProperty('--sb')};
+fit();for(const t of['resize','orientationchange','pageshow'])addEventListener(t,()=>{fit();setTimeout(fit,350)});visualViewport?.addEventListener('resize',fit);new ResizeObserver(fit).observe($('saf'));
 /* ---------- 启动 ---------- */
 const hot=window.claude?.hot;const keep=()=>hot?.snapshot?.(()=>({q:$('q').value,pick,month,skin}));
 const boot=s=>{if(s?.q){$('q').value=s.q;pick=s.pick||null}if(/^\d{4}-\d\d$/.test(s?.month||''))month=s.month;S=state();wear(s?.skin||location.hash.slice(1,2)||last());look();draw()};
 hot?.ready?hot.ready(boot):boot(hot?.data);
 for(const[i,k]of[['ss','s'],['sh','h']]){$(i).checked=!!feel[k];$(i).onchange=()=>{feel[k]=$(i).checked?1:0;try{localStorage.setItem(KF,JSON.stringify(feel))}catch{}feels();if(k==='s'&&feel.s)setTimeout(()=>snd.play('ok'),60);else buzz(12)}}
 $('qc').onclick=shoot;for(const b of[$('qc'),...$('pick3').children,$('obook'),$('oset'),$('back'),$('fwd')])hap(b);
-const goLocal=t=>{local=1;ready=1;let d;try{d=JSON.parse(localStorage.getItem(lsk()))||{}}catch{d={}}says(t);arrive(d);acv();sync();
+const goLocal=t=>{local=1;ready=1;let d;try{d=JSON.parse(localStorage.getItem(lsk()))||{}}catch{d={}}says(t);arrive(d);applyLook();acv();sync();
  if(window.__solo)setTimeout(()=>{if(navigator.connection?.saveData)return;for(const f of['worker.js','ort.js','ort.mjs','engine.wasm.gz','det.onnx.gz','rec.onnx.gz','keys.txt.gz'])fetch('ocr/'+f).catch(()=>{})},5000)};
 try{const c=JSON.parse(localStorage.getItem(KC)||'null');if(c&&used(c)){docs=real=c;$('app').classList.remove('wait');draw()}}catch{}
 (async()=>{const use=n=>Promise.resolve(window.claude?.use?.(n)).catch(()=>null);
