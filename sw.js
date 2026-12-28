@@ -1,0 +1,4 @@
+const V='jz-9186a9a14f',F=["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "fonts/b.woff2", "fonts/n.woff2", "fonts/p.woff2", "img/black0.webp", "img/black1.webp", "img/blue0.webp", "img/blue1.webp", "img/red0.webp", "img/red1.webp", "img/yellow0.webp", "img/yellow1.webp"];
+addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>skipWaiting())));
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('jz-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith(caches.match(e.request.mode==='navigate'?'./':e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});
