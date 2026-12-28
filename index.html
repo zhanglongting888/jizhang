@@ -27,7 +27,7 @@
 <link rel="apple-touch-startup-image" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="boot/1206x2622.png">
 <link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="boot/1320x2868.png">
 <link rel="apple-touch-startup-image" media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="boot/1260x2736.png">
-<script>window.__solo=1;window.__v="458cd6bdda";window.__cloud={"url": "https://rqmyjwtpefypzfdzdzid.supabase.co", "key": "sb_publishable_bG0u5FZyh3rF_eSkop0c0g_AqYBFVXr"};if("serviceWorker"in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.storage?.persist?.()})</script>
+<script>window.__solo=1;window.__v="748fbe0b12";window.__cloud={"url": "https://rqmyjwtpefypzfdzdzid.supabase.co", "key": "sb_publishable_bG0u5FZyh3rF_eSkop0c0g_AqYBFVXr"};if("serviceWorker"in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.storage?.persist?.()})</script>
 <style>
 @font-face{font-family:N;src:url(fonts/n.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:B;src:url(fonts/b.woff2) format("woff2");font-display:swap}
@@ -834,7 +834,7 @@ float h1(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract(
 vec2 h2(vec2 p){return vec2(h1(p),h1(p+17.3));}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}
 float fb(vec2 p){return n2(p)*.55+n2(p*2.03+7.1)*.28+n2(p*4.1+3.7)*.17;}
-vec3 tx(vec2 q){return texture2D(T,(q-R*.5)/S+.5).rgb;}
+vec3 tx(vec2 q){vec2 u=(q-R*.5)/S+.5;return texture2D(T,1.-abs(1.-mod(u,2.))).rgb;}
 float lu(vec3 c){return dot(c,vec3(.3,.59,.11));}
 /* 手指点出来的一圈圈 */
 vec3 rip(vec2 q,float sp){vec3 o=vec3(0);for(int i=0;i<6;i++){if(P[i].w<=0.)continue;vec2 d=q-P[i].xy;float l=length(d)+.01,a=P[i].z,r=a*sp,w=exp(-pow((l-r*.72)/(10.+r*.34),2.))*exp(-a*1.5)*P[i].w,s=sin((l-r)*.2);o.xy+=d/l*w*s;o.z+=w*s;}return o;}
@@ -927,7 +927,9 @@ const bits_=(()=>{let S=null,L=[],W=0,H=0,D=1,T=0,g=null,fl=[],drag=null,frost=n
  const off=()=>{S=null;L=[];fl=[];drag=null;frost=null;c.hidden=true;g?.clearRect(0,0,c.width,c.height)};
  const size=()=>{const A=$('app');W=A.clientWidth;H=A.clientHeight;D=Math.min(2,devicePixelRatio||1);m=rect();const w=Math.round(W*D),h=Math.round(H*D);if(c.width!==w||c.height!==h){c.width=w;c.height=h;g=c.getContext('2d');if(frost)ice(1)}g??=c.getContext('2d')};
  /* 胃酸有多高，看这个月花掉了多少 */let share=.45;const want=()=>{m=rect();const hi=m.y+m.h*.10,lo=m.y+m.h*.93;return lo+(hi-lo)*Math.max(0,Math.min(1,share))};
- const ice=a=>{g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation=a===1?'copy':'source-over';g.globalAlpha=a;const k=Math.max(c.width/frost.width,c.height/frost.height);g.drawImage(frost,(c.width-frost.width*k)/2,(c.height-frost.height*k)/2,frost.width*k,frost.height*k);g.globalAlpha=1;g.globalCompositeOperation='source-over'};
+ /* 小票和屏幕上的霜薄一点，字要看得清 */
+ let fz=null;const thin=()=>{const q=document.createElement('canvas'),z=q.getContext('2d'),k=Math.max(c.width/frost.width,c.height/frost.height);q.width=c.width;q.height=c.height;z.drawImage(frost,(c.width-frost.width*k)/2,(c.height-frost.height*k)/2,frost.width*k,frost.height*k);z.globalCompositeOperation='destination-out';z.setTransform(D,0,0,D,0,0);const A=$('app').getBoundingClientRect();for(const[i,a]of[['pap',.16],['lcd',.15]]){const r=$(i).getBoundingClientRect();if(!r.width)continue;for(let n=0;n<6;n++){const o=14-n*5;z.fillStyle=`rgba(0,0,0,${a})`;z.beginPath();z.roundRect(r.left-A.left-o,r.top-A.top-o,r.width+2*o,r.height+2*o,Math.max(4,18+o));z.fill()}}return fz=q};
+ const ice=a=>{if(a===1||!fz)thin();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation=a===1?'copy':'source-over';g.globalAlpha=a;g.drawImage(fz,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over'};
  const wipe=(x,y,r=30)=>{if(!frost||!g)return;g.setTransform(D,0,0,D,0,0);g.globalCompositeOperation='destination-out';const q=g.createRadialGradient(x,y,r*.25,x,y,r);q.addColorStop(0,'rgba(0,0,0,.95)');q.addColorStop(.7,'rgba(0,0,0,.55)');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2);g.globalCompositeOperation='source-over'};
  const put=(o,x,y,r,z,sq=1,sh=1)=>{const p=im[o];if(!p?.i)return;if(sh){g.save();g.globalAlpha=.34*sh;g.translate(x+z*.09,y+z*.13);g.rotate(r);g.scale(1,sq);g.drawImage(p.s,-z*.75,-z*.75,z*1.5,z*1.5);g.restore()}g.save();g.translate(x,y);g.rotate(r);g.scale(1,sq);g.drawImage(p.i,-z/2,-z/2,z,z);g.restore()};
  const scare=(x,y,R=95)=>{for(const f of fl)if(Math.hypot(f.x-x,f.y-y)<R){f.st='fly';f.tm=rnd(1.6,4.5);const a=Math.atan2(f.y-y,f.x-x)+rnd(-.6,.6);f.vx=Math.cos(a)*620;f.vy=Math.sin(a)*620-80;[f.tx,f.ty]=spot();f.hop=1}};
@@ -1114,7 +1116,7 @@ const studio=(()=>{let th=null,was='',sel=null,tab='set',un=[],busy=0,again=0,lc
   ['沙漠',{c:'#b4552f',kc:'#c4653c',cc:'#a34a28',hc:'#f0e2c4',kl:'#fff0df',hl:'#6b2c12',bt:'dune',pm:'straw',pe:'tear',kf:1.7}],
   ['草地',{c:'#f2ede0',kc:'#fbf8ef',cc:'#e5dfcd',hc:'#f0b429',kl:'#2f4022',hl:'#3a2c00',bt:'grass',pm:'tissue',pe:'perf',kd:2.8,kf:2}],
   ['雪地',{c:'#d24a3a',kc:'#e05c4b',cc:'#c33f30',hc:'#ffffff',kl:'#fff4ee',hl:'#a82a1b',bt:'snow',pm:'cotton',pe:'tear',kd:2.6}],
-  ['星空',{c:'#23243a',kc:'#2f3150',cc:'#23243a',hc:'#f2d36b',kl:'#e8e6ff',hl:'#2c2200',bt:'stars',pm:'foil',pe:'tear',kd:1,kf:0}],
+  ['星空',{c:'#23243a',kc:'#2f3150',cc:'#23243a',hc:'#f2d36b',kl:'#e8e6ff',hl:'#2c2200',bt:'stars',pm:'black',pe:'cut',kd:1,kf:0}],
   ['书桌',{c:'#33463b',kc:'#e9dfc8',cc:'#3d5246',hc:'#c9532f',kl:'#2b2a22',hl:'#fff4ea',bt:'walnut',pm:'ruled',pe:'spiral'}],
   ['大理石',{c:'#2a2a2d',kc:'#38383c',cc:'#2a2a2d',hc:'#c39b52',kl:'#f1efea',hl:'#241600',bt:'marblew',pm:'white',pe:'cut',kf:1}],
   ['舌头上',{c:'#f1e6cd',kc:'#fbf4e2',cc:'#e8dabb',hc:'#d63a4c',kl:'#5a2a2c',hl:'#fff3ee',bt:'mouth',pm:'tissue',pe:'perf',kd:3,kf:2,r:.62}],
